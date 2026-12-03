@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علم الاجتماع الصناعي - مراجعة شاملة</title>
+<style>
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --accent: #0ea5e9;
+  --border: #e5e7eb;
+  --success: #059669;
+  --danger: #dc2626;
+  --shadow: 0 4px 14px rgba(0,0,0,.06);
+  --radius: 14px;
+  --font-size: 16px;
+  --font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #3b82f6;
+  --primary-dark: #2563eb;
+  --accent: #38bdf8;
+  --border: #334155;
+  --success: #34d399;
+  --danger: #f87171;
+  --shadow: 0 4px 14px rgba(0,0,0,.4);
+}
+[data-theme="sepia"] {
+  --bg: #f5ecd7;
+  --card: #fdf6e3;
+  --text: #3b2f1e;
+  --muted: #7a6a4f;
+  --primary: #b45309;
+  --primary-dark: #92400e;
+  --accent: #ca8a04;
+  --border: #e0d3b8;
+  --success: #15803d;
+  --danger: #b91c1c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  transition: background .3s, color .3s;
+}
+a { color: var(--primary); }
+header {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: .6rem 1rem;
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+}
+header h1 { font-size: 1.15rem; color: var(--primary); flex: 1; min-width: 200px; }
+.icon-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text); width: 40px; height: 40px; border-radius: 10px;
+  cursor: pointer; font-size: 1.1rem; display: grid; place-items: center;
+  transition: .2s;
+}
+.icon-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+.layout { display: flex; max-width: 1400px; margin: 0 auto; }
+nav.sidebar {
+  width: 260px; flex-shrink: 0;
+  padding: 1rem;
+  position: sticky; top: 60px; align-self: flex-start;
+  max-height: calc(100vh - 70px); overflow-y: auto;
+}
+nav.sidebar a {
+  display: block; padding: .55rem .8rem; border-radius: 9px;
+  text-decoration: none; color: var(--text); font-size: .92rem;
+  margin-bottom: .25rem; transition: .2s;
+}
+nav.sidebar a:hover, nav.sidebar a.active {
+  background: var(--primary); color: #fff;
+}
+main { flex: 1; padding: 1.2rem; min-width: 0; }
+section.block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.4rem;
+  margin-bottom: 1.5rem;
+  scroll-margin-top: 90px;
+}
+section.block > h2 {
+  color: var(--primary);
+  font-size: 1.25rem;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: .5rem;
+  margin-bottom: 1rem;
+  display: flex; justify-content: space-between; align-items: center; gap: .5rem;
+}
+h3 { color: var(--accent); font-size: 1.05rem; margin: 1rem 0 .5rem; }
+h4 { font-size: .98rem; margin: .8rem 0 .4rem; }
+p, li { margin-bottom: .45rem; }
+ul, ol { padding-inline-start: 1.4rem; margin-bottom: .6rem; }
+.highlight { background: rgba(37,99,235,.12); padding: .1rem .35rem; border-radius: 5px; font-weight: 600; }
+.badge {
+  display: inline-block; background: var(--primary); color: #fff;
+  font-size: .72rem; padding: .12rem .55rem; border-radius: 999px;
+  vertical-align: middle; margin-inline-start: .35rem;
+}
+.table-wrap { overflow-x: auto; margin: .8rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; min-width: 500px; }
+th, td { border: 1px solid var(--border); padding: .55rem .7rem; text-align: start; vertical-align: top; }
+th { background: var(--primary); color: #fff; }
+tr:nth-child(even) td { background: rgba(37,99,235,.04); }
+.quiz-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 1rem; margin-bottom: 1rem;
+}
+.quiz-card .q { font-weight: 700; margin-bottom: .6rem; }
+.quiz-card .q .num {
+  display: inline-grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--primary); color: #fff; font-size: .8rem;
+  margin-inline-end: .5rem;
+}
+.option {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .45rem .7rem; border: 1px solid var(--border);
+  border-radius: 9px; margin-bottom: .4rem; cursor: pointer;
+  transition: .2s;
+}
+.option:hover { border-color: var(--primary); }
+.option input { accent-color: var(--primary); }
+.option.correct { border-color: var(--success); background: rgba(5,150,105,.12); }
+.option.wrong { border-color: var(--danger); background: rgba(220,38,38,.1); }
+.feedback { font-size: .88rem; margin-top: .4rem; display: none; }
+.feedback.show { display: block; }
+.feedback.ok { color: var(--success); }
+.feedback.no { color: var(--danger); }
+.quiz-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+.btn {
+  background: var(--primary); color: #fff; border: none;
+  padding: .55rem 1.1rem; border-radius: 10px; cursor: pointer;
+  font-size: .9rem; font-weight: 600; transition: .2s;
+}
+.btn:hover { background: var(--primary-dark); }
+.btn.outline { background: transparent; color: var(--primary); border: 1.5px solid var(--primary); }
+.btn.outline:hover { background: var(--primary); color: #fff; }
+.fill-input {
+  width: 100%; padding: .6rem .8rem; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: .95rem; margin-top: .4rem;
+}
+.fill-input:focus { outline: none; border-color: var(--primary); }
+.fill-input.correct { border-color: var(--success); background: rgba(5,150,105,.08); }
+.fill-input.wrong { border-color: var(--danger); background: rgba(220,38,38,.07); }
+.settings-panel {
+  position: fixed; top: 0; inset-inline-start: 0; height: 100%; width: 320px;
+  background: var(--card); z-index: 100;
+  box-shadow: 0 0 40px rgba(0,0,0,.3);
+  transform: translateX(-110%); transition: transform .3s;
+  padding: 1.2rem; overflow-y: auto;
+}
+.settings-panel.open { transform: translateX(0); }
+.settings-panel h3 { margin-top: 0; color: var(--primary); display: flex; justify-content: space-between; }
+.setting-group { margin-bottom: 1.3rem; }
+.setting-group label { display: block; font-weight: 600; margin-bottom: .5rem; font-size: .92rem; }
+.theme-swatches { display: flex; gap: .6rem; }
+.swatch {
+  width: 42px; height: 42px; border-radius: 10px; cursor: pointer;
+  border: 3px solid transparent; transition: .2s;
+}
+.swatch.active { border-color: var(--accent); transform: scale(1.08); }
+.swatch.light { background: #f4f6fb; border-color: #cbd5e1; }
+.swatch.dark { background: #0f172a; border-color: #334155; }
+.swatch.sepia { background: #f5ecd7; border-color: #d6c39a; }
+input[type="range"] { width: 100%; accent-color: var(--primary); }
+select {
+  width: 100%; padding: .5rem; border-radius: 9px;
+  border: 1.5px solid var(--border); background: var(--bg); color: var(--text);
+  font-family: inherit; font-size: .92rem;
+}
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 99; opacity: 0; pointer-events: none; transition: .3s;
+}
+.overlay.show { opacity: 1; pointer-events: auto; }
+.collapsible > h2 { cursor: pointer; user-select: none; }
+.collapsible > h2::after { content: ""; width: 9px; height: 9px; flex: none; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .3s; margin-inline-start: .6rem; margin-top: -3px; }
+.collapsible.collapsed > h2::after { transform: rotate(-45deg); }
+html[dir="rtl"] .collapsible.collapsed > h2::after { transform: rotate(135deg); }
+.collapsible.collapsed > .collapsible-body { display: none; }
+.search-box {
+  width: 100%; padding: .65rem 1rem; border-radius: 12px;
+  border: 1.5px solid var(--border); background: var(--card); color: var(--text);
+  font-family: inherit; font-size: .95rem; margin-bottom: 1.2rem;
+}
+.search-box:focus { outline: none; border-color: var(--primary); }
+.to-top {
+  position: fixed; bottom: 20px; inset-inline-start: 20px; z-index: 60;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--primary); color: #fff; border: none;
+  font-size: 1.2rem; cursor: pointer; box-shadow: var(--shadow);
+  display: none; place-items: center;
+}
+.to-top.show { display: grid; }
+mark { background: #fde047; color: #000; border-radius: 3px; padding: 0 2px; }
+[data-theme="dark"] mark { background: #facc15; }
+@media (max-width: 900px) {
+  nav.sidebar { display: none; }
+  main { padding: .8rem; }
+  section.block { padding: 1rem; }
+}
+@media (max-width: 500px) {
+  :root { --font-size: 15px; }
+  header { gap: .45rem; padding: .5rem .7rem; }
+  header h1 { font-size: .95rem; min-width: 0; line-height: 1.35; }
+  .icon-btn { width: 36px; height: 36px; }
+  .icon-btn .ico { width: 18px; height: 18px; }
+  .icon-btn.lang-btn { min-width: 50px; font-size: .72rem; }
+}
+
+/* ---- icons & language ---- */
+.ico { width: 1.15em; height: 1.15em; flex: none; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: -.18em; }
+.icon-btn .ico { width: 20px; height: 20px; }
+.icon-btn.lang-btn { width: auto; min-width: 58px; padding: 0 .55rem; display: flex; align-items: center; justify-content: center; gap: .3rem; font-size: .78rem; font-weight: 700; letter-spacing: .4px; }
+.btn .ico { width: 17px; height: 17px; }
+.setting-group label { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.fs-label { display: inline; }
+.setting-group label .ico, .settings-panel h3 .ico { width: 17px; height: 17px; color: var(--primary); vertical-align: -.22em; }
+.settings-panel h3 .icon-btn .ico { width: 15px; height: 15px; color: var(--text); }
+.foot-ico { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vertical-align: -2px; }
+html[dir="rtl"] .settings-panel { transform: translateX(110%); }
+html[dir="rtl"] .settings-panel.open { transform: translateX(0); }
+html[lang="en"] body { font-family: var(--font-family); }
+.feedback .ico { width: 15px; height: 15px; margin-inline-end: .3rem; }
+</style>
+</head>
+<body data-theme="light">
+
+<header>
+  <h1><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg><span data-en="Industrial Sociology - Complete Review">علم الاجتماع الصناعي — مراجعة شاملة</span></h1>
+  <button class="icon-btn" id="btnSearch" title="بحث" data-ar-title="بحث" data-en-title="Search" aria-label="بحث"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></button>
+  <button class="icon-btn" id="btnFull" title="ملء الشاشة" data-ar-title="ملء الشاشة" data-en-title="Fullscreen" aria-label="ملء الشاشة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+  <button class="icon-btn lang-btn" id="btnLang" title="اللغة / Language" aria-label="Language / اللغة"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg><span id="langLabel">EN</span></button>
+  <button class="icon-btn" id="btnSettings" title="الإعدادات" data-ar-title="الإعدادات" data-en-title="Settings" aria-label="الإعدادات"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg></button>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar">
+    <a href="#sec1" data-en="1. Sociology">1. علم الاجتماع</a>
+    <a href="#sec2" data-en="2. Industrial Sociology">2. علم الاجتماع الصناعي</a>
+    <a href="#sec3" data-en="3. Differences Between the Branches">3. الفرق بين الفروع</a>
+    <a href="#sec4" data-en="4. Fields and Aims">4. مجالات العلم وأهدافه</a>
+    <a href="#sec5" data-en="5. Links to Other Sciences">5. العلاقة بالعلوم الأخرى</a>
+    <a href="#sec6" data-en="6. Evolution of Production Systems">6. تطور نظم الإنتاج</a>
+    <a href="#sec7" data-en="7. Craft Guilds">7. الطوائف الحرفية</a>
+    <a href="#sec8" data-en="8. The Putting-Out System">8. نظام الوسطاء</a>
+    <a href="#sec9" data-en="9. Fill-in Quiz">9. اختبار أكمل</a>
+    <a href="#sec10" data-en="10. Multiple Choice">10. اختبار اختيار</a>
+    <a href="#sec11" data-en="11. Model Essay Answers">11. إجابات الأسئلة المقالية</a>
+  </nav>
+
+  <main id="main">
+    <input type="text" class="search-box" id="searchBox" placeholder="ابحث في المحتوى...">
+
+    <section class="block collapsible" id="sec1">
+      <h2 data-en="1. Definition of Sociology &lt;span class=&quot;badge&quot;&gt;Lecture 1&lt;/span&gt;">1. تعريف علم الاجتماع <span class="badge" data-en="Lecture 1">المحاضرة 1</span></h2>
+      <div class="collapsible-body">
+        <p data-en="&lt;strong&gt;Definition:&lt;/strong&gt; It is the science that studies society in an organised, scientific way, by analysing &lt;span class=&quot;highlight&quot;&gt;social relations and interactions&lt;/span&gt;, systems, institutions and groups, social phenomena and problems, and the changes that affect society and the factors behind them."><strong>التعريف:</strong> هو العلم الذي يدرس المجتمع دراسة علمية منظمة، من خلال تحليل <span class="highlight">العلاقات والتفاعلات الاجتماعية</span>، والنظم والمؤسسات والجماعات، والظواهر والمشكلات الاجتماعية، والتغيرات التي تطرأ على المجتمع والعوامل المؤثرة فيها.</p>
+        <h3 data-en="Main Topics It Studies">أهم الموضوعات التي يدرسها</h3>
+        <ul>
+          <li data-en="The family and family relations.">الأسرة والعلاقات الأسرية.</li>
+          <li data-en="Groups and local communities.">الجماعات والمجتمعات المحلية.</li>
+          <li data-en="Work and occupations.">العمل والمهن.</li>
+          <li data-en="Education.">التعليم.</li>
+          <li data-en="Culture, values and customs.">الثقافة والقيم والعادات.</li>
+          <li data-en="Classes and social inequality.">الطبقات والتفاوت الاجتماعي.</li>
+          <li data-en="Poverty and unemployment.">الفقر والبطالة.</li>
+          <li data-en="Migration.">الهجرة.</li>
+          <li data-en="Crime and deviance.">الجريمة والانحراف.</li>
+          <li data-en="Development and social change.">التنمية والتغير الاجتماعي.</li>
+          <li data-en="Relations between individuals and institutions.">العلاقات بين الأفراد والمؤسسات.</li>
+          <li data-en="The impact of technology and economic change on society.">تأثير التكنولوجيا والتغير الاقتصادي في المجتمع.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec2">
+      <h2 data-en="2. Definition of Industrial Sociology &lt;span class=&quot;badge&quot;&gt;Lecture 1&lt;/span&gt;">2. تعريف علم الاجتماع الصناعي <span class="badge" data-en="Lecture 1">المحاضرة 1</span></h2>
+      <div class="collapsible-body">
+        <p data-en="&lt;strong&gt;Definition:&lt;/strong&gt; A branch of sociology concerned with studying &lt;span class=&quot;highlight&quot;&gt;social relations, behaviour and interactions inside the work environment and industrial organisations&lt;/span&gt;, the effect of industry and work on society, and the effect of society on industrial institutions and their workers. In short, it studies people inside the work environment, relations between workers and management, and how industry affects society."><strong>التعريف:</strong> هو فرع من علم الاجتماع يهتم بدراسة <span class="highlight">العلاقات والسلوكيات والتفاعلات الاجتماعية داخل بيئة العمل والمنظمات الصناعية</span>، وتأثير الصناعة والعمل على المجتمع، وكذلك تأثير المجتمع على المؤسسات الصناعية والعاملين فيها. أو يدرس الإنسان داخل بيئة العمل، والعلاقات بين العاملين والإدارة، وكيف تؤثر الصناعة في المجتمع.</p>
+        <h3 data-en="Main Topics It Studies">أهم الموضوعات التي يدرسها</h3>
+        <div class="table-wrap">
+        <table>
+          <tr><th data-en="Field">المجال</th><th data-en="Topics">الموضوعات</th></tr>
+          <tr><td data-en="&lt;strong&gt;Industrial relations&lt;/strong&gt;"><strong>العلاقات الصناعية</strong></td><td data-en="Relations between workers and management, cooperation and conflict inside the organisation, trade unions, collective bargaining.">العلاقة بين العمال والإدارة — التعاون والصراع داخل المنظمة — النقابات العمالية — المفاوضات الجماعية.</td></tr>
+          <tr><td data-en="&lt;strong&gt;Worker behaviour&lt;/strong&gt;"><strong>سلوك العاملين</strong></td><td data-en="Job satisfaction, motivation and productivity, organisational commitment, absenteeism and labour turnover.">الرضا الوظيفي — الدافعية والإنتاجية — الانتماء التنظيمي — الغياب ودوران العمالة.</td></tr>
+          <tr><td data-en="&lt;strong&gt;Industrial organisation&lt;/strong&gt;"><strong>التنظيم الصناعي</strong></td><td data-en="Organisational structure, authority and leadership, division of labour and specialisation, communication inside institutions.">الهيكل التنظيمي — السلطة والقيادة — تقسيم العمل والتخصص — الاتصال داخل المؤسسات.</td></tr>
+          <tr><td data-en="&lt;strong&gt;Social effects of industrialisation&lt;/strong&gt;"><strong>الآثار الاجتماعية للتصنيع</strong></td><td data-en="Population movement from countryside to cities, urbanisation, change in family patterns, change in occupations and lifestyles, the rise of new industrial communities and zones.">انتقال السكان من الريف إلى المدن — التحضر — تغير أنماط الأسرة — تغير المهن وأنماط الحياة — ظهور مجتمعات ومناطق صناعية جديدة.</td></tr>
+          <tr><td data-en="&lt;strong&gt;Social problems linked to work&lt;/strong&gt;"><strong>المشكلات الاجتماعية المرتبطة بالعمل</strong></td><td data-en="Unemployment, working conditions, occupational inequality, work stress, occupational safety and health from a social perspective.">البطالة — ظروف العمل — عدم المساواة المهنية — ضغوط العمل — السلامة والصحة المهنية من المنظور الاجتماعي.</td></tr>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec3">
+      <h2 data-en="3. Industrial, Rural, Rural-Industrial Sociology and Development &lt;span class=&quot;badge&quot;&gt;Lecture 1&lt;/span&gt;">3. الفرق بين علم الاجتماع الصناعي والريفي والصناعي الريفي والتنمية <span class="badge" data-en="Lecture 1">المحاضرة 1</span></h2>
+      <div class="collapsible-body">
+        <div class="table-wrap">
+        <table>
+          <tr><th data-en="Field">المجال</th><th data-en="Core focus of study">محور الدراسة الأساسي</th><th data-en="Example topics">أمثلة للموضوعات</th></tr>
+          <tr>
+            <td data-en="&lt;strong&gt;Industrial Sociology&lt;/strong&gt;&lt;br/&gt;&lt;small&gt;علم الاجتماع الصناعي&lt;/small&gt;"><strong>علم الاجتماع الصناعي</strong><br><small data-en="علم الاجتماع الصناعي">Industrial Sociology</small></td>
+            <td data-en="Society and social relations inside industry and work">المجتمع والعلاقات الاجتماعية داخل الصناعة والعمل</td>
+            <td data-en="Workers, management, industrial relations, job satisfaction, unions, industrial organisation">العمال، الإدارة، العلاقات الصناعية، الرضا الوظيفي، النقابات، التنظيم الصناعي</td>
+          </tr>
+          <tr>
+            <td data-en="&lt;strong&gt;Rural Sociology&lt;/strong&gt;&lt;br/&gt;&lt;small&gt;علم الاجتماع الريفي&lt;/small&gt;"><strong>علم الاجتماع الريفي</strong><br><small data-en="علم الاجتماع الريفي">Rural Sociology</small></td>
+            <td data-en="Rural society and the social and economic changes within it">المجتمع الريفي والتغيرات الاجتماعية والاقتصادية فيه</td>
+            <td data-en="Farmers, the rural family, migration, rural development, agricultural associations">الفلاحون، الأسرة الريفية، الهجرة، التنمية الريفية، الجمعيات الزراعية</td>
+          </tr>
+          <tr>
+            <td data-en="&lt;strong&gt;Rural Industrial Sociology&lt;/strong&gt;&lt;br/&gt;&lt;small&gt;علم الاجتماع الصناعي الريفي&lt;/small&gt;"><strong>علم الاجتماع الصناعي الريفي</strong><br><small data-en="علم الاجتماع الصناعي الريفي">Rural Industrial Sociology</small></td>
+            <td data-en="The relation between industrialisation and rural society">العلاقة بين التصنيع والمجتمع الريفي</td>
+            <td data-en="Factories in the countryside, rural labour, agricultural industrialisation, labour mobility, change in rural family income">المصانع في الريف، العمالة الريفية، التصنيع الزراعي، انتقال العمالة، تغير دخل الأسرة الريفية</td>
+          </tr>
+          <tr>
+            <td data-en="&lt;strong&gt;Sociology of Development&lt;/strong&gt;&lt;br/&gt;&lt;small&gt;علم اجتماع التنمية&lt;/small&gt;"><strong>علم اجتماع التنمية</strong><br><small data-en="علم اجتماع التنمية">Sociology of Development</small></td>
+            <td data-en="Social change produced by development processes">التغير الاجتماعي الناتج عن عمليات التنمية</td>
+            <td data-en="Sustainable development, poverty, inequality, projects, social change, community participation">التنمية المستدامة، الفقر، عدم المساواة، المشروعات، التغير الاجتماعي، المشاركة المجتمعية</td>
+          </tr>
+        </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec4">
+      <h2 data-en="4. Fields and Aims of Industrial Sociology &lt;span class=&quot;badge&quot;&gt;Lecture 2&lt;/span&gt;">4. مجالات علم الاجتماع الصناعي وأهدافه <span class="badge" data-en="Lecture 2">المحاضرة 2</span></h2>
+      <div class="collapsible-body">
+        <p data-en="This science&#x27;s interest in industry and its development, in the people who move within its orbit (whether workers, or industrial planners, executives and supervisors), in the social environment in which industrialisation takes place, and in the complex web of relations that finally brings the product to market, all of this forms the basis of the fields of industrial sociology.">إن اهتمام هذا العلم بالصناعة وتطورها والأفراد الذين يدرون في فلكه — سواء من العمال أم من المخططين الصناعيين والمنفذين والمشرفين — أم المحيط الاجتماعي الذي تتم داخله عملية التصنيع وتشابك العلاقات المعقدة التي تؤدي في النهاية إلى وصول المنتج إلى الأسواق، كل هذه تشكل أساساً لمجالات علم الاجتماع الصناعي.</p>
+        <h3 data-en="Core fields">المجالات الأساسية</h3>
+        <ol>
+          <li data-en="Analysis of industry.">تحليل الصناعة.</li>
+          <li data-en="Studying the factory as a social system.">دراسة المصنع كونه نسقاً اجتماعياً.</li>
+          <li data-en="Informal work groups in factories and their importance for both workers and the factory.">جماعات العمل غير الرسمية في المصانع وأهميتها بالنسبة للعمال والمصنع على السواء.</li>
+          <li data-en="Analysing industrial relations and the growth of trade unions, their aims and their styles of leadership.">تحليل العلاقات الصناعية وتطور نشأة النقابات العمالية وأهدافها وأساليب قيادتها.</li>
+          <li data-en="Studying the quality of life in industrial society, inside the factory and outside it.">دراسة نوعية الحياة في المجتمع الصناعي سواء داخل المصنع أو خارجه.</li>
+        </ol>
+        <h3 data-en="Fields named by Eugene Schneider (which have not received enough attention)">المجالات التي أشار إليها أوزين شنايدر (التي لم تحظَ بالاهتمام الكافي)</h3>
+        <ol>
+          <li data-en="The relation between industry and society.">العلاقة بين الصناعة والمجتمع.</li>
+          <li data-en="Historical analysis of industry.">التحليل التاريخي للصناعة.</li>
+          <li data-en="The relation of industry to military and political development.">علاقة الصناعة بالتنمية العسكرية والسياسية.</li>
+          <li data-en="The history of social movements and their relation to industry.">تاريخ الحركات الاجتماعية وعلاقتها بالصناعة.</li>
+          <li data-en="The effects of technical development on industry.">آثار التطور التقني على الصناعة.</li>
+        </ol>
+        <h3 data-en="Core fields agreed on by scholars">المجالات الأساسية التي يتفق عليها المفكرون</h3>
+        <ol>
+          <li data-en="The historical development of industry.">التطور التاريخي للصناعة.</li>
+          <li data-en="Attention to formal and informal industrial organisations.">الاهتمام بالتنظيمات الصناعية الرسمية وغير الرسمية.</li>
+          <li data-en="The dynamics of work fields.">ديناميكية مجالات العمل.</li>
+          <li data-en="Industrial relations and their basic aspects.">العلاقات الصناعية والجوانب الأساسية.</li>
+          <li data-en="The impact of industry on society.">تأثير الصناعة في المجتمع.</li>
+          <li data-en="The relation of industry to other social systems, how it affects them and is affected by them.">علاقة الصناعة وتأثيرها وتأثرها بالنظم الاجتماعية الأخرى.</li>
+          <li data-en="Attention to labour movements and unions and the theoretical methods for studying them.">الاهتمام بالحركات والنقابات العمالية والأساليب النظرية لدراستها.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec5">
+      <h2 data-en="5. Industrial Sociology and the Other Social Sciences &lt;span class=&quot;badge&quot;&gt;Lecture 2&lt;/span&gt;">5. علاقة علم الاجتماع الصناعي بالعلوم الاجتماعية الأخرى <span class="badge" data-en="Lecture 2">المحاضرة 2</span></h2>
+      <div class="collapsible-body">
+        <h3 data-en="First: its relation to economics">أولاً: علاقته بعلم الاقتصاد</h3>
+        <p data-en="The economists Samuelson and Nordhaus define economics as the study of activities connected with producing and exchanging goods. They also say economics is the science of choice: it studies why people choose and use scarce, limited resources (land, labour, machines, technical knowledge) to produce many goods and distribute them among members of society for consumption.">يعرف الاقتصادي (ساملسون ونورهاس) الاقتصاد بأنه دراسة الأنشطة ذات العلاقة بإنتاج وتبادل السلع، ويقولان أيضاً إن الاقتصاد هو علم الاختيار؛ فهو يدرس أسباب اختيار الناس واستعمالهم الموارد القليلة والمحدودة (الأرض، العمل، الآلات، المعرفة التقنية) لغرض إنتاج سلع متعددة وتوزيعها لمختلف أفراد المجتمع لغرض استهلاكها.</p>
+        <p data-en="From these two definitions the close relation with industrial sociology is clear. The latter is concerned with production activities inside factories and with the relation linking industrial institutions to the local and wider society. It also stresses the relations of individuals while they carry out production, and their ability to work with full mastery in the hope that the factory they belong to keeps running, securing the continuity of their livelihood and an acceptable standard of living that raises their standing in society.">ويتضح من هذين التعريفين العلاقة الوثيقة بينه وبين علم الاجتماع الصناعي، حيث إن الأخير يهتم بأنشطة الإنتاج داخل المصانع والعلاقة التي تربط هذه المؤسسات الصناعية بالمجتمع المحلي والخارجي، كما يؤكد على علاقة الأفراد أثناء قيامهم بأعمال الإنتاج وقدرتهم على العمل بكل إتقان أملاً في استمرار أعمال المصنع الذي ينتمون إليه، محققين من وراء ذلك ديمومة لمكاسب أرزاقهم وتحقيقهم لمستوى معيشي مقبول يرفع من شأنهم ومنزلتهم في المجتمع.</p>
+
+        <h3 data-en="Second: its relation to political science">ثانياً: علاقته بعلم السياسة</h3>
+        <p data-en="If political science is concerned with the distribution of power in society, then there are certainly shared interests between specialists in industrial sociology and political scientists in general. The study of the economic system, patterns of industrial production, industrial institutions and work institutions cannot be separated from the political system or the type of government and state, the highest administrative and political system in society.">إذا كان علم السياسة يهتم بتوزيع السلطة في المجتمع فلا شك بوجود اهتمامات مشتركة بين المختصين في علم الاجتماع الصناعي وعلماء السياسة بصفة عامة؛ فدراسة النظام الاقتصادي وأنماط الإنتاج الصناعي والمؤسسات الصناعية ومؤسسات العمل لا يمكن فصلها عن النظام السياسي أو نوع الحكومة والدولة بوصفها النظام الإداري والسياسي الأعلى الذي يوجد في المجتمع.</p>
+
+        <h3 data-en="Third: its relation to psychology">ثالثاً: علاقته بعلم النفس</h3>
+        <p data-en="Psychology studies individual differences between people and their relation to behaviour, and it is the science that lets them build experience and patterns of behaviour, which is why psychology is defined as the science of experience and behaviour.">يهتم علم النفس بدراسة الفروق الفردية بين الأفراد وعلاقتها بسلوك الأشخاص، وهو العلم الذي يمكنهم من تكوين الخبرة وتكوين أنماط السلوك لديهم، ولذلك فإن علم النفس يعرف بأنه علم الخبرة والسلوك.</p>
+        <p data-en="Psychologists have taken an interest in industrial sociology through the effect of the work environment on people, and this shows clearly in Elton Mayo&#x27;s experiments with many people in factories to learn about workers&#x27; endurance and what factory conditions impose on them, such as lighting, long hours, noise and fatigue, and the effect of rewards such as wages and benefits on whether they feel they belong to the industrial institution.">وقد اهتم علماء النفس بعلم الاجتماع الصناعي من حيث تأثير محيط العمل على الأفراد، ويبدو ذلك واضحاً من تجارب إلتون مايو وزملائه على عديد من الأفراد في المصانع لمعرفة قدرة تحمل العمال وإعطائهم في ظروف المصنع وما تفرضه عليهم من بعض العوامل من آثار كالإثارة وطول ساعات العمل والضوضاء والإرهاق، وتأثير العائدات كالأجور والمميزات على شعورهم بالانتماء إلى المؤسسة الصناعية من عدمه.</p>
+
+        <h3 data-en="Fourth: its relation to management science">رابعاً: علاقته بعلم الإدارة</h3>
+        <p data-en="Definitions of management are many and varied, because concepts in the human sciences are numerous and because thinkers differ in the aspects they rely on when applying their views. There is therefore no agreement on one definition. Scholars see management as an art or method developed out of the human tendency to form groups such as governments, clubs of every kind and business projects, and whatever the size or shape of a group it must have its own management. In this broad sense, management can be defined as the art of setting the purposes of a particular human group, clarifying its aims and carrying them out.">كثرت وتباينت التعريفات للإدارة وذلك لتعدد المفاهيم في العلوم الإنسانية والجوانب التي يعتمدها المفكرون في تطبيق آرائهم وتوجيهاتهم، ولذلك لا يوجد اتفاق بشأن تعريف الإدارة. ويرى المفكرون أن تعريف علم الإدارة هو فن أو منهج تم تطويره نتيجة للميل الإنساني إلى تكوين الجماعات التي من أمثلتها الحكومات والنوادي بمختلف أنواعها ومشروعات الأعمال، ومهما كان حجم الجماعة وشكلها فمن الضروري أن يكون لها إدارة خاصة بها. وبهذا المعنى الشامل يمكن تعريف الإدارة بأنها فن يقوم بتحديد أغراض جماعات إنسانية معينة وتوضيح وتنفيذ أهدافها.</p>
+        <p data-en="Industrial sociology can therefore be counted as a branch of organisational sociology, and organisation theory is now developed and integrated enough to guide research on industrial organisations.">لذلك يمكن عد علم الاجتماع الصناعي فرعاً من فروع علم الاجتماع التنظيمي، وأن النظرية التنظيمية على درجة حالية من النمو والتكامل بحيث تصلح موجهاً للبحوث التي تجرى على التنظيمات الصناعية.</p>
+
+        <h3 data-en="Fifth: its relation to education">خامساً: علاقته بالتعليم</h3>
+        <p data-en="Industry needs qualified human resources to carry the burdens of manufacturing, so the relation of industrial sociology to education, especially university education, is very close. Society supplies industry with human resources able to take on industry&#x27;s responsibilities, and in return study programmes in colleges and faculties are directed towards the specialisations the labour market and manufacturing demand.">تحتاج الصناعة إلى كوادر بشرية مؤهلة للقيام بأعباء العملية التصنيعية، وعليه فإن علاقة علم الاجتماع الصناعي بالتعليم خاصة بمرحلة التعليم الجامعي وطيدة للغاية، حيث إن المجتمع يمد الصناعة بالموارد البشرية القادرة على تحمل مسؤوليات الصناعة من ناحية، وتوجيه برامج الجماعات والكليات إلى التخصصات التي يطلبها سوق العمل وعملية التصنيع من ناحية أخرى.</p>
+        <p data-en="Industry also needs &lt;strong&gt;white-collar&lt;/strong&gt; staff who make up the executive and administrative class, such as engineers, experts and consultants, and it needs &lt;strong&gt;blue-collar&lt;/strong&gt; workers such as technicians and operators who work on the various production lines.">كما تحتاج الصناعة إلى الموظفين ذوي <strong>الياقات البيضاء</strong> الذين يمثلون الطبقة التنفيذية والإدارية كالمهندسين والخبراء والمستشارين، وكذلك تحتاج إلى العمال ذوي <strong>الياقات الزرقاء</strong> كالفنيين والمشغلين الذين يقومون بالعمل على خطوط الإنتاج المختلفة.</p>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec6">
+      <h2 data-en="6. Evolution of Production Systems &lt;span class=&quot;badge&quot;&gt;Lecture 3&lt;/span&gt;">6. تطور نظم الإنتاج <span class="badge" data-en="Lecture 3">المحاضرة 3</span></h2>
+      <div class="collapsible-body">
+        <p data-en="Human society did not know the modern factory system before the last third of the eighteenth century, when it took its developed industrial organisational form in England, then appeared in Belgium, then France, then Germany and the United States, and later in many countries with varying degrees of size and social complexity.">لم يعرف المجتمع الإنساني نظام المصنع الحديث قبل الثلث الأخير من القرن الثامن عشر، حيث أخذ شكله التنظيمي الصناعي المتطور في إنجلترا ثم ظهر في بلجيكا ثم في فرنسا ثم في ألمانيا والولايات المتحدة الأمريكية ثم ظهر بعد ذلك في كثير من البلدان بدرجات متفاوتة من حيث الحجم والتعقيد الاجتماعي.</p>
+        <p data-en="This organisation of production was not the only one people had known. Industrial organisations existed in ancient, medieval and early modern times, differing from one another in structure and function and in their relation to the various social systems of the society in which they operated.">ولم يكن هذا التنظيم للإنتاج هو ما عرفه الإنسان؛ حيث كانت توجد تنظيمات صناعية في العصور القديمة والوسطى وبداية العصر الحديث تباينت فيما بينها من حيث البناء والوظائف وكذلك من حيث علاقتها بمختلف النسق والتنظيم الاجتماعي في المجتمع الذي تقوم فيه.</p>
+
+        <h3 data-en="Stages in the economic and productive development of human society">مراحل التطور الاقتصادي والإنتاجي للمجتمع الإنساني</h3>
+        <ol>
+          <li data-en="&lt;strong&gt;Gathering and hunting economy:&lt;/strong&gt; People depended for survival on gathering fruit and on the bounty of land and sea, content with what nature provided."><strong>مرحلة اقتصاد الجمع والصيد:</strong> اعتمد الإنسان لبقائه على جمع الثمار وفيض البر والبحر، وكان قنوعاً بما تمدّه وتجود له الطبيعة من خيرات.</li>
+          <li data-en="&lt;strong&gt;Pastoral stage:&lt;/strong&gt; Some animals and cattle began to be domesticated."><strong>مرحلة نظام الرعي:</strong> بدأ استئناس بعض الحيوانات والماشية.</li>
+          <li data-en="&lt;strong&gt;Agriculture and settlement:&lt;/strong&gt; Where water, rivers and oases were found."><strong>مرحلة النشاط الزراعي والاستقرار:</strong> حيث توجد المياه والأنهار والواحات.</li>
+          <li data-en="&lt;strong&gt;Simple transforming system of natural resources:&lt;/strong&gt; People felt freed from the control of nature, and simple handicrafts appeared using basic tools and machines."><strong>مرحلة نظام إنتاجي تحويلي بسيط لموارد الطبيعة:</strong> شعر الإنسان أثناءها بالتحرر من سيطرة الطبيعة، وظهرت صناعات يدوية غير معقدة تستخدم أدوات وآلات بسيطة.</li>
+          <li data-en="&lt;strong&gt;Complex industrial transforming system (industrialisation):&lt;/strong&gt; Saw the spread of handicraft industry and then machine industry."><strong>مرحلة النظام التحويلي الصناعي المعقد (التصنيع):</strong> شهدت انتشاراً للصناعة اليدوية ثم الصناعة الآلية.</li>
+          <li data-en="&lt;strong&gt;Capitalist production system:&lt;/strong&gt; Spread in Western Europe with the Industrial Revolution in the last third of the eighteenth century."><strong>مرحلة نظام الإنتاج الرأسمالي:</strong> أخذ بالانتشار في غرب أوروبا مع قيام الثورة الصناعية في الثلث الأخير من القرن الثامن عشر.</li>
+          <li data-en="&lt;strong&gt;Socialist production system:&lt;/strong&gt; Individual ownership of the means of production became state ownership."><strong>مرحلة نظام الإنتاج الاشتراكي:</strong> تحولت فيها الملكية الفردية لوسائل الإنتاج إلى ملكية الدولة.</li>
+        </ol>
+        <p data-en="&lt;strong&gt;Note:&lt;/strong&gt; There are only three industrial production systems: &lt;span class=&quot;highlight&quot;&gt;the craft guild system, the domestic (putting-out) system, and the modern factory system&lt;/span&gt;."><strong>ملاحظة:</strong> نظم الإنتاج الصناعي ثلاثة نظم فقط وهي: <span class="highlight">نظام الطوائف الحرفية — نظام الإنتاج المنزلي (الوسطاء) — نظام المصنع الحديث</span>.</p>
+        <p data-en="As for the stages of production passed through by both the United States and Europe, they are three: &lt;strong&gt;the pre-industrial stage, the early industrial stage, and the stage of industrial maturity&lt;/strong&gt;.">أما مراحل الإنتاج التي مرت بها كل من الولايات المتحدة الأمريكية وأوروبا فهي ثلاث: <strong>مرحلة ما قبل الصناعة — مرحلة الصناعة المبكرة — مرحلة نضوج الصناعة</strong>.</p>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec7">
+      <h2 data-en="7. The Craft Guild System &lt;span class=&quot;badge&quot;&gt;Lecture 3&lt;/span&gt;">7. نظام الطوائف الحرفية <span class="badge" data-en="Lecture 3">المحاضرة 3</span></h2>
+      <div class="collapsible-body">
+        <p data-en="They are the people working in a single craft who form a distinct guild with its own internal organisation and its own functions, different from the function of the union in modern industrial society.">وهم المشتغلون في حرفة واحدة يشكلون طائفة مميزة ذات تنظيم داخلي خاص بها ولها وظائفها التي تختلف عن وظيفة النقابة في المجتمع الصناعي الحديث.</p>
+
+        <h3 data-en="The guild&#x27;s internal social structure">البناء الاجتماعي الداخلي للطائفة</h3>
+        <p data-en="It consists of three kinds of members:">يتكون من ثلاثة أنواع من الأعضاء:</p>
+        <ul>
+          <li data-en="&lt;strong&gt;Masters:&lt;/strong&gt; They run and control the guild system, but their relation to production differs greatly from that of a manager or owner today. The master owned his shop or workshop and hired the craftsmen who worked with him, yet he did not necessarily own the tools they used, since these usually belonged to the craftsman who brought them to the workplace. The master also worked alongside the craftsmen, and was expected to be the most skilled, the most experienced and the best versed in the craft. He reached his position, at least in theory, not by investing capital or by appointment, but by climbing a long ladder of competence, experience and practice."><strong>المعلمون:</strong> هم الذين يديرون ويتحكمون في نظام الطائفة، غير أن علاقتهم بعملية الإنتاج تختلف إلى حد كبير عن علاقة المدير أو صاحب المشروع بعملية الإنتاج في شكلها الحديث. فقد كان المعلم يمتلك محله أو ورشته ويستأجر الصناع الذين يشتغلون معه، غير أنه لم يكن بالضرورة مالكاً للأدوات التي يعملون بها إذ كانت في أغلب الأحيان ملكاً للصانع يحضرها معه إلى مكان العمل. يضاف إلى ذلك أن المعلم يعمل مع الصناع جنباً إلى جنب، وكان يفترض فيه أن يكون أكثرهم مهارة ووفرة خبرة وأعظمهم دراية بأصول الحرفة، فهو لا يصل إلى مركزه — ولو في الناحية النظرية — عن طريق استثماره لرأس مال معين أو بواسطة التعيين، وإنما يتدرج في سلم طويل من الكفاءة والخبرة وطول المران.</li>
+          <li data-en="&lt;strong&gt;Craftsmen:&lt;/strong&gt; The workers employed in the craft after mastering it."><strong>الصناع:</strong> العمال المشتغلون في الحرفة بعد إتقانها.</li>
+          <li data-en="&lt;strong&gt;Apprentices:&lt;/strong&gt; A boy enters the master&#x27;s service while still young and must serve an apprenticeship with the master lasting from three to seven years until he becomes a skilled craftsman."><strong>الصبيان:</strong> يدخل الصبي في خدمة المعلم وهو فتى صغير، ويلتزم بقضاء مدة تدريب تتراوح من ثلاث سنوات إلى سبع سنوات لدى المعلم إلى أن يصبح صانعاً ماهراً.</li>
+        </ul>
+
+        <h3 data-en="The relation between master and apprentice">العلاقة بين المعلم والصبي</h3>
+        <p data-en="The relation between master and apprentice carried rights and duties on both sides:">كانت العلاقة بين المعلم والصبي تتضمن حقوقاً وواجبات من كلا الطرفين:</p>
+        <ul>
+          <li data-en="The master was bound to teach the boy the foundations of the craft so that in later life he could become a craftsman or a master, and he was responsible for housing him, raising him and teaching him proper conduct, exactly as a father does with his children.">المعلم كان يلتزم بتعليم الصبي أصول الحرفة حتى يتمكن في مستقبل حياته أن يصبح صانعاً أو معلماً، وهو مسؤول عن إيوائه وتربيته وتلقيه آداب السلوك مثلما يفعل أب مع أبنائه تماماً.</li>
+          <li data-en="The boy, for his part, was bound by a set of duties, the most important being obedience to the master, self-discipline, sincerity, honesty and good conduct. Often he would not take a serious step such as marriage without his master&#x27;s approval.">الصبي من ناحيته يلتزم بجملة من الواجبات أهمها طاعة المعلم وضبط النفس والإخلاص والأمانة واتباع السلوك القويم، وكان في كثير من الأحيان لا يقدم على أمر مهم يخص الزواج إلا بعد الحصول على موافقة معلمه.</li>
+        </ul>
+        <p data-en="So the relation between master and apprentice was a close personal one, and when training ended the boy became a day labourer.">وهكذا كانت العلاقة بين المعلم والصبي علاقة شخصية وثيقة، وعندما تنتهي مرحلة التدريب يصبح الصبي عاملاً باليومية.</p>
+
+        <h3 data-en="Functions of the craft guild">وظائف الطائفة الحرفية</h3>
+        <ol>
+          <li data-en="Approving the number of people working in a given trade.">الموافقة على عدد الأفراد الذين يعملون في مهنة معينة.</li>
+          <li data-en="Drawing up the charter that regulates the relation of the guild head to the masters, and of the masters to the craftsmen and apprentices, and setting each party&#x27;s responsibilities and duties.">وضع الدستور الذي ينظم علاقة شيخ الطائفة بالمعلمين، والمعلمين بالصناع والصبيان، وتحديد مسؤوليات كل طرف منهم وواجباتهم.</li>
+          <li data-en="Setting wages for each member of the guild.">تحديد الأجور لكل فرد من أفراد الطائفة.</li>
+          <li data-en="Setting the quantity of goods that may be produced, so that supply does not exceed demand in the market.">تحديد عدد السلع التي يمكن إنتاجها وذلك لكي لا يزيد العرض على الطلب في السوق.</li>
+          <li data-en="Setting the prices of goods.">تحديد أسعار السلع.</li>
+          <li data-en="Setting the profit margins the workers receive.">تحديد نسب الأرباح التي يحصل عليها العاملون.</li>
+          <li data-en="Controlling which production technology is used and blocking any innovation in these means, in order to secure equality between producers.">التحكم فيما يستعمل من تكنولوجيا الإنتاج وعدم إدخال أي تجديدات على هذه الوسائل وذلك لتأمين عنصر المساواة بين المنتجين.</li>
+        </ol>
+
+        <h3 data-en="Factors in the extinction of the guild system in Europe">عوامل انقراض نظام الطوائف بأوروبا</h3>
+        <ol>
+          <li data-en="The rise of a competitive tendency between masters and craftsmen, and the masters&#x27; wish to invest in the crafts and reserve them for their own sons, which separated masters from craftsmen and left the market short of the productive skilled hands it needed.">ظهور نزعة التنافس بين المعلمين والصناع ورغبة المعلمين بالاستثمار بالحرف وجعلها قصراً على أبنائهم، مما أدى إلى وجود انفصال بين المعلمين والصناع الذي تسبب في عدم مدّ السوق بأيدٍ حرفية منتجة بالقدر المطلوب.</li>
+          <li data-en="The state intervened in running guild affairs and made the settling of disputes between masters, craftsmen and apprentices a matter for the judiciary.">تدخل الدول في تنظيم شؤون الطوائف الحرفية وجعل فض المنازعات التي تنشأ بين المعلمين والصناع والصبيان من اختصاصات السلطة القضائية.</li>
+          <li data-en="Crafts were confined to a small number of masters, who came to control the means of production and used their influence to stop members and opponents from voting in the guild council. Masters also turned towards profit regardless of product quality, which cost the guilds their stability and continuity.">انحصار الحرف في أيدي عدد بسيط من المعلمين مما جعلهم يسيطرون على أدوات الإنتاج ويستغلون نفوذهم في منع الأعضاء والمعارضين من التصويت في مجلس الطائفة، كما أن المعلمين أصبحوا مندفعين نحو الربحية بصرف النظر عن الجودة في المنتج مما أفقد الطوائف الثبات والاستمرارية.</li>
+          <li data-en="Masters became like merchants and wealth piled up in their hands until they could take over whole guilds, many of which lost their independence. Guilds also broke up internally into small groups unable to protect themselves from the merchant masters.">أصبح المعلمون بمنزلة التجار وتكدست الثروة في أيديهم حيث استطاعوا أن يحتضنوا الطوائف جميعاً، حيث فقد العديد منها استقلاليتها؛ يضاف إلى ذلك أن انتقلت الطوائف الحرفية من الداخل إلى طوائف صغيرة وعاجزة عن حماية نفسها من سيطرة المعلمين التجار.</li>
+          <li data-en="As trade flourished and the external market widened, raw materials had to be obtained from abroad. The guilds in their condition at the time could not do this, so merchants seized the opportunity: they bought the raw materials, distributed them to craftsmen in their homes, then collected the output and sold it in the markets. These were the first steps of the putting-out system, as power passed from the masters to the financiers who now had the final word in production and distribution.">عندما بدأت العلاقات التجارية تزدهر ونطاق السوق الخارجي يتسع، أصبح من الضروري الحصول على المواد الخام من الخارج. ولما كانت الطوائف الحرفية بوضعها القائم آنذاك لا تستطيع القيام بهذه المهمة، فقد انتهز التجار الفرصة وقاموا بشراء المواد الخام وتوزيعها على الصناع في منازلهم ثم جمع الإنتاج وتصريفه في الأسواق، وهكذا باتت الخطوات الأولى لنشأة نظام الوسطاء حيث انتقلت السلطة من المعلمين إلى الممولين الذين أصبحت لهم الكلمة في مجال الإنتاج والتوزيع.</li>
+          <li data-en="Craftsmen could now sell their products in external markets through merchants and financiers, so a craftsman could produce and sell his goods on account of merchants who handled the distribution of products in domestic and foreign markets.">أصبح بإمكان الحرفيين تصريف منتجاتهم عن طريق بيعها في الأسواق الخارجية بواسطة التجار والممولين، وبهذا أصبح بإمكان الحرفي أن ينتج ويبيع منتجاته لحساب التجار الذين يتولون تصريف المنتجات وتوزيعها في الأسواق الداخلية والخارجية.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec8">
+      <h2 data-en="8. The Domestic Production System (Putting-Out) &lt;span class=&quot;badge&quot;&gt;Lecture 3&lt;/span&gt;">8. نظام الإنتاج المنزلي (الوسطاء) <span class="badge" data-en="Lecture 3">المحاضرة 3</span></h2>
+      <div class="collapsible-body">
+        <p data-en="This system appeared first in the wool industry in Britain in the thirteenth century and reached its peak between the fifteenth and eighteenth centuries. That means it existed alongside both the craft system and the modern factory system. Schneider called it the &lt;strong&gt;putting-out system&lt;/strong&gt;, but many in industrial sociology prefer &lt;strong&gt;domestic production&lt;/strong&gt;, because under this system production took place inside the workers&#x27; homes.">ظهر هذا النظام الذي ركّز في بداية الأمر على صناعة الصوف في بريطانيا في القرن الثالث عشر، وقد بلغ ذروته ما بين القرن الخامس عشر والثامن عشر. ويعني ذلك أنه قام إلى جانب كل من النظام الحرفي ونظام المصنع الحديث. وقد أطلق عليه شنايدر اسم <strong>نظام الوسطاء</strong>، إلا أن كثيراً من المهتمين بعلم الاجتماع الصناعي يفضلون أن يطلقوا عليه <strong>نظام الإنتاج المنزلي</strong> وذلك لأن الإنتاج في ظل هذا النظام يتم داخل منازل العمال.</p>
+        <p data-en="This system gave merchants a strong push in competing with the guilds and helped free craftsmen from the guild masters and their supervision, since work was done at home and in distant villages where people combined farming with certain industries linked to agriculture. All family members, men, women and children, worked to get the job done in the face of the growing hardships of life. Through this system industry returned to the home and the family became the basic unit of production in society.">وقد شكل هذا النظام دفعة قوية للتجار في منافسة الطوائف، كما أسهم في تخليص الصناع والحرفيين من أصحاب الطوائف ومراقبتهم، حيث يتم العمل في المنازل وفي القرى البعيدة حيث يقومون إلى جانب عملهم الزراعي بالعمل في صناعات معينة ذات علاقة بالزراعة. وفي هذا النظام يقوم أفراد العائلة جميعاً — رجالاً ونساءً وأطفالاً — بالعمل وإنجاز المطلوب وذلك لمواجهة صعوبات الحياة التي كانت آخذة في الازدياد. وعن طريق هذا النظام عادت الصناعة إلى المنزل وأصبحت العائلة وحدة الإنتاج الأساسية في المجتمع.</p>
+
+        <h3 data-en="The three factors that helped the commercial capitalist class emerge">العوامل الثلاثة التي ساعدت على ظهور الطبقة الرأسمالية التجارية</h3>
+        <p data-en="Economic historians stress that the putting-out system is tied to the emergence of the commercial capitalist class, which found the factors of its rise in the fifteenth and sixteenth centuries through three channels:">يؤكد المؤرخون الاقتصاديون أن نظام الوسطاء يرتبط في وجوده بظهور طبقة الرأسمالية التجارية التي وجدت عوامل بروزها في القرن الخامس عشر والسادس عشر عبر ثلاث قنوات:</p>
+        <h4 data-en="1. The commercial revolution (commercial wealth)">1. الثورة التجارية (الثروة التجارية)</h4>
+        <p data-en="Trade advanced greatly once security and stability gradually settled in Europe, and better transport and roads played a main role in distributing products. Trade also helped free people from the medieval mindset and gave European societies a new way of thinking about increasing income, which brought out a capitalist class whose main concern was to grow profits and widen their economic control.">حققت الحركة التجارية تقدماً كبيراً عندما بدأ الأمن والاستقرار يستتبّان تدريجياً في أوروبا، كما أدى تطور المواصلات والطرق إلى لعب دور رئيسي في عملية توزيع المنتجات. إضافة إلى ذلك فإن حركة التجار قد أسهمت في تحرير الأفراد من عقلية القرون الوسطى ومدّت المجتمعات الأوروبية بأسلوب جديد للتفكير في زيادة الدخل، مما أدى إلى ظهور طبقة الرأسماليين الذين كان جلّ همهم زيادة أرباحهم وتوسيع دائرة سيطرتهم الاقتصادية.</p>
+
+        <h4 data-en="2. The revolution of geographical discoveries">2. ثورة المكتشفات الجغرافية</h4>
+        <p data-en="Geographical discoveries, especially of the New World, widened the area of trade and opened foreign markets to European societies. European states competed to colonise the newly discovered regions, which brought gold and silver flowing in, created markets and pushed prices up, driving merchants to impose their control as the economic centre influencing the lives of the peoples of Europe and of the various colonies belonging to their states.">أسهمت الكشوفات الجغرافية خاصة للعالم الجديد في زيادة توسيع رقعة التبادل التجاري وفتح أسواق خارجية للمجتمعات الأوروبية، كما أخذت الدول الأوروبية تتنافس على استعمار المناطق المكتشفة الجديدة مما أدى إلى تدفق الذهب والفضة إلى البلاد المستعمرة ونشأة الأسواق وما صحب ذلك من ارتفاع في الأسعار، مما دفع بالتجار إلى فرض سيطرتهم بكونهم المركز الاقتصادي المؤثر في حياة شعوب أوروبا والمستعمرات المختلفة التابعة للدول التي ينتمون إليها.</p>
+
+        <h4 data-en="3. The political revolution">3. الثورة السياسية</h4>
+        <p data-en="The views of political and social thinkers such as Montesquieu, John Locke, Hobbes, Jean-Jacques Rousseau, Voltaire and others changed the social order. These ideas squeezed the feudal lords until the system ended, as merchants and others no longer paid taxes to the lords of the fiefs. As a result the church lost the system through which it had tightened its control over people, and a new political order took its place, one resting on monarchy that used the cities as its base to secure its rule across the countries of the time.">كان لآراء المفكرين السياسيين والاجتماعيين أمثال مونتسكيو وجان لوك وهوبز وجان جاك روسو وفولتير وغيرهم في تغيير الوضع الاجتماعي، حيث كان من نتائج هذه الأفكار أن ضاق الخناق على الإقطاعيين مما أدى إلى انتهاء هذا النظام، حيث لم يعد تجار وغيرهم من الأفراد يدفعون الضرائب لأمراء الإقطاعيات. ونتيجة لذلك فقد المحلّ هذا النظام الذي كان معتمداً على الكنيسة في تشديد سيطرتها على الأفراد، وقد حلّ مكانه نظام سياسي آخر يعتمد على الملكية التي أخذت من المدن أساساً لتثبيت حكمها في مختلف الأقطار آنذاك.</p>
+      </div>
+    </section>
+
+    <section class="block" id="sec9">
+      <h2 data-en="9. Quiz: Complete the Statements">9. اختبار: أكمل العبارات</h2>
+      <p style="color:var(--muted);font-size:.9rem;" data-en="Write the correct answer in the field, then press &quot;Check&quot;.">اكتب الإجابة الصحيحة في الحقل ثم اضغط "تحقق".</p>
+      <div id="fillQuiz"></div>
+      <div class="quiz-actions">
+        <button class="btn" onclick="checkAllFills()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg><span data-en="Check all">تحقق من الكل</span></button>
+        <button class="btn outline" onclick="resetFills()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-en="Reset">إعادة</span></button>
+        <span id="fillScore" style="align-self:center;font-weight:700;"></span>
+      </div>
+    </section>
+
+    <section class="block" id="sec10">
+      <h2 data-en="10. Quiz: Choose the Correct Answer">10. اختبار: اختر الإجابة الصحيحة</h2>
+      <div id="mcqQuiz"></div>
+      <div class="quiz-actions">
+        <button class="btn" onclick="checkAllMCQ()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></svg><span data-en="Check all">تحقق من الكل</span></button>
+        <button class="btn outline" onclick="resetMCQ()"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg><span data-en="Reset">إعادة</span></button>
+        <span id="mcqScore" style="align-self:center;font-weight:700;"></span>
+      </div>
+    </section>
+
+    <section class="block collapsible" id="sec11">
+      <h2 data-en="11. Model Answers to the Essay Questions">11. الإجابات النموذجية للأسئلة المقالية</h2>
+      <div class="collapsible-body">
+        <h3 data-en="Q1: Define sociology and industrial sociology, explaining their main topics">س1: عرّف علم الاجتماع وعلم الاجتماع الصناعي موضحاً أهم الموضوعات</h3>
+        <p data-en="&lt;strong&gt;Sociology:&lt;/strong&gt; The science that studies society in an organised, scientific way by analysing social relations and interactions, systems, institutions and groups, social phenomena and problems, and the changes that affect society and the factors behind them. &lt;br&gt;
+        &lt;strong&gt;Its topics:&lt;/strong&gt; the family, groups and local communities, work and occupations, education, culture and values, classes and social inequality, poverty and unemployment, migration, crime and deviance, development and social change, relations between individuals and institutions, the impact of technology."><strong>علم الاجتماع:</strong> العلم الذي يدرس المجتمع دراسة علمية منظمة من خلال تحليل العلاقات والتفاعلات الاجتماعية، والنظم والمؤسسات والجماعات، والظواهر والمشكلات الاجتماعية، والتغيرات التي تطرأ على المجتمع والعوامل المؤثرة فيها. <br>
+        <strong>موضوعاته:</strong> الأسرة، الجماعات والمجتمعات المحلية، العمل والمهن، التعليم، الثقافة والقيم، الطبقات والتفاوت الاجتماعي، الفقر والبطالة، الهجرة، الجريمة والانحراف، التنمية والتغير الاجتماعي، العلاقات بين الأفراد والمؤسسات، تأثير التكنولوجيا.</p>
+        <p data-en="&lt;strong&gt;Industrial sociology:&lt;/strong&gt; A branch of sociology concerned with studying social relations, behaviour and interactions inside the work environment and industrial organisations, the effect of industry and work on society, and the effect of society on industrial institutions and their workers. &lt;br&gt;
+        &lt;strong&gt;Its topics:&lt;/strong&gt; industrial relations (workers and management, unions, bargaining), worker behaviour (satisfaction, motivation, commitment, absenteeism), industrial organisation (structure, authority, division of labour, communication), the social effects of industrialisation (migration, urbanisation, family change, new industrial communities), the social problems of work (unemployment, working conditions, stress, occupational safety)."><strong>علم الاجتماع الصناعي:</strong> فرع من علم الاجتماع يهتم بدراسة العلاقات والسلوكيات والتفاعلات الاجتماعية داخل بيئة العمل والمنظمات الصناعية، وتأثير الصناعة والعمل على المجتمع، وكذلك تأثير المجتمع على المؤسسات الصناعية والعاملين فيها. <br>
+        <strong>موضوعاته:</strong> العلاقات الصناعية (العمال والإدارة، النقابات، المفاوضات)، سلوك العاملين (الرضا، الدافعية، الانتماء، الغياب)، التنظيم الصناعي (الهيكل، السلطة، تقسيم العمل، الاتصال)، الآثار الاجتماعية للتصنيع (الهجرة، التحضر، تغير الأسرة، ظهور مجتمعات صناعية)، المشكلات الاجتماعية للعمل (البطالة، ظروف العمل، الضغوط، السلامة المهنية).</p>
+
+        <h3 data-en="Q2: The difference between the four branches">س2: الفرق بين الفروع الأربعة</h3>
+        <p data-en="See the table in section 3 above.">انظر الجدول في القسم 3 أعلاه.</p>
+
+        <h3 data-en="Q3: The fields of industrial sociology and Eugene Schneider&#x27;s fields">س3: مجالات علم الاجتماع الصناعي ومجالات أوزين شنايدر</h3>
+        <p data-en="&lt;strong&gt;Core fields:&lt;/strong&gt; the historical development of industry, formal and informal industrial organisations, the dynamics of work fields, industrial relations, the impact of industry on society, industry&#x27;s relation to other social systems, labour movements and unions."><strong>المجالات الأساسية:</strong> التطور التاريخي للصناعة، التنظيمات الصناعية الرسمية وغير الرسمية، ديناميكية مجالات العمل، العلاقات الصناعية، تأثير الصناعة في المجتمع، علاقة الصناعة بالنظم الاجتماعية الأخرى، الحركات والنقابات العمالية.</p>
+        <p data-en="&lt;strong&gt;Eugene Schneider&#x27;s fields:&lt;/strong&gt; the relation between industry and society, historical analysis of industry, industry&#x27;s relation to military and political development, the history of social movements and their relation to industry, the effects of technical development on industry."><strong>مجالات أوزين شنايدر:</strong> العلاقة بين الصناعة والمجتمع، التحليل التاريخي للصناعة، علاقة الصناعة بالتنمية العسكرية والسياسية، تاريخ الحركات الاجتماعية وعلاقتها بالصناعة، آثار التطور التقني على الصناعة.</p>
+
+        <h3 data-en="Q4: Industrial sociology&#x27;s relation to economics and politics">س4: علاقة علم الاجتماع الصناعي بالاقتصاد والسياسة</h3>
+        <p data-en="&lt;strong&gt;To economics:&lt;/strong&gt; Economics studies the production and exchange of goods and the use of limited resources (land, labour, machines, technical knowledge). It meets industrial sociology in studying production activities inside factories, the relation of industrial institutions to the local and wider society, and the relations of individuals during production and their mastery of work, which secures the factory&#x27;s continuity along with their earnings and living standard."><strong>بعلم الاقتصاد:</strong> الاقتصاد يدرس إنتاج وتبادل السلع واستخدام الموارد المحدودة (الأرض، العمل، الآلات، المعرفة التقنية). ويلتقي مع علم الاجتماع الصناعي في دراسة أنشطة الإنتاج داخل المصانع، وعلاقة المؤسسات الصناعية بالمجتمع المحلي والخارجي، وعلاقات الأفراد أثناء الإنتاج وإتقانهم للعمل لضمان استمرار المصنع ومكاسبهم ومستواهم المعيشي.</p>
+        <p data-en="&lt;strong&gt;To political science:&lt;/strong&gt; Politics studies the distribution of power in society. The study of the economic system, patterns of industrial production, industrial institutions and work institutions cannot be separated from the political system or the type of government and state, the highest administrative and political system in society."><strong>بعلم السياسة:</strong> السياسة تدرس توزيع السلطة في المجتمع. ولا يمكن فصل دراسة النظام الاقتصادي وأنماط الإنتاج الصناعي والمؤسسات الصناعية ومؤسسات العمل عن النظام السياسي أو نوع الحكومة والدولة بوصفها النظام الإداري والسياسي الأعلى في المجتمع.</p>
+
+        <h3 data-en="Q5: Industrial sociology&#x27;s relation to psychology, management and education">س5: علاقة علم الاجتماع الصناعي بعلم النفس والإدارة والتعليم</h3>
+        <p data-en="&lt;strong&gt;To psychology:&lt;/strong&gt; It studies individual differences, behaviour and the building of experience. Psychologists took an interest in industrial sociology through the effect of the work environment on people, as in Elton Mayo&#x27;s experiments on the effect of lighting, long hours, noise, fatigue, wages and benefits on productivity and belonging."><strong>بعلم النفس:</strong> يدرس الفروق الفردية والسلوك وتكوين الخبرة. وقد اهتم علماء النفس بالاجتماع الصناعي من حيث تأثير محيط العمل على الأفراد، كما في تجارب إلتون مايو حول أثر الإنارة وطول ساعات العمل والضوضاء والإرهاق والأجور والمميزات على الإنتاجية والانتماء.</p>
+        <p data-en="&lt;strong&gt;To management:&lt;/strong&gt; Management is an art or method for setting the purposes of a particular human group, clarifying its aims and carrying them out. Industrial sociology counts as a branch of organisational sociology, and organisation theory can guide research on industrial organisations."><strong>بعلم الإدارة:</strong> الإدارة فن أو منهج لتحديد أغراض جماعات إنسانية معينة وتوضيح وتنفيذ أهدافها. ويُعد علم الاجتماع الصناعي فرعاً من علم الاجتماع التنظيمي، والنظرية التنظيمية تصلح موجهاً للبحوث على التنظيمات الصناعية.</p>
+        <p data-en="&lt;strong&gt;To education:&lt;/strong&gt; Industry needs qualified human resources, especially through university education, which supplies industry with people and directs specialisations towards the labour market. This includes white-collar staff (engineers, experts, consultants) and blue-collar workers (technicians and operators on production lines)."><strong>بالتعليم:</strong> تحتاج الصناعة إلى كوادر مؤهلة، خاصة التعليم الجامعي الذي يمد الصناعة بالموارد البشرية ويوجه التخصصات لسوق العمل. ويشمل ذلك أصحاب الياقات البيضاء (المهندسون والخبراء والمستشارون) وأصحاب الياقات الزرقاء (الفنيون والمشغلون على خطوط الإنتاج).</p>
+
+        <h3 data-en="Q6: Stages of economic and productive development">س6: مراحل التطور الاقتصادي والإنتاجي</h3>
+        <ol>
+          <li data-en="Gathering and hunting: reliance on the fruits of nature and the bounty of land and sea.">الجمع والصيد: الاعتماد على ثمار الطبيعة وفيض البر والبحر.</li>
+          <li data-en="Pastoralism: domestication of animals and cattle.">الرعي: استئناس الحيوانات والماشية.</li>
+          <li data-en="Agriculture and settlement: around water, rivers and oases.">الزراعة والاستقرار: حول المياه والأنهار والواحات.</li>
+          <li data-en="Simple transformation: basic handicrafts with simple tools.">التحويل البسيط: صناعات يدوية غير معقدة بأدوات بسيطة.</li>
+          <li data-en="Complex industrial transformation (industrialisation): handicraft industry, then machine industry.">التحويل الصناعي المعقد (التصنيع): الصناعة اليدوية ثم الآلية.</li>
+          <li data-en="Capitalist production: with the Industrial Revolution in the last third of the eighteenth century.">الإنتاج الرأسمالي: مع الثورة الصناعية في الثلث الأخير من القرن 18.</li>
+          <li data-en="Socialist production: the means of production pass into state ownership.">الإنتاج الاشتراكي: تحول ملكية وسائل الإنتاج إلى الدولة.</li>
+        </ol>
+
+        <h3 data-en="Q7: Comparing the three industrial production systems">س7: مقارنة بين نظم الإنتاج الصناعي الثلاثة</h3>
+        <div class="table-wrap">
+        <table>
+          <tr><th data-en="Point of comparison">وجه المقارنة</th><th data-en="Craft guilds">الطوائف الحرفية</th><th data-en="Domestic production (putting-out)">الإنتاج المنزلي (الوسطاء)</th><th data-en="Modern factory">المصنع الحديث</th></tr>
+          <tr><td data-en="Place of production">مكان الإنتاج</td><td data-en="The guild&#x27;s workshop or shop">ورشة أو محل الطائفة</td><td data-en="The workers&#x27; homes (with the family taking part)">منازل العمال (بمشاركة الأسرة)</td><td data-en="One large place (the factory)">مكان واحد كبير (المصنع)</td></tr>
+          <tr><td data-en="Ownership of tools">ملكية الأدوات</td><td data-en="Simple tools, usually owned by the craftsman">أدوات بسيطة يملكها الصانع غالباً</td><td data-en="The financier supplies raw materials and collects the output">الممول يورد المواد الخام ويجمع الإنتاج</td><td data-en="Modern machines owned by the employer">آلات حديثة يملكها صاحب العمل</td></tr>
+          <tr><td data-en="Organisation">التنظيم</td><td data-en="Masters, craftsmen and apprentices under the guild charter">معلمون وصناع وصبيان تحت دستور الطائفة</td><td data-en="A merchant-financier controlling distribution and the market">تاجر ممول يتحكم في التوزيع والسوق</td><td data-en="A developed industrial organisation that appeared in the late eighteenth century">تنظيم صناعي متطور ظهر أواخر القرن 18</td></tr>
+        </table>
+        </div>
+
+        <h3 data-en="Q8: The social structure of the craft guild">س8: البناء الاجتماعي للطائفة الحرفية</h3>
+        <p data-en="&lt;strong&gt;Masters:&lt;/strong&gt; They run and own the workshop, are the most skilled and experienced, and reach their standing through competence and practice rather than capital. &lt;br&gt;
+        &lt;strong&gt;Craftsmen:&lt;/strong&gt; Skilled paid workers who work with the master. &lt;br&gt;
+        &lt;strong&gt;Apprentices:&lt;/strong&gt; Boys trained by the master for three to seven years to become craftsmen. &lt;br&gt;
+        &lt;strong&gt;The relation:&lt;/strong&gt; A close personal, fatherly relation. The master teaches, houses and raises the boy, and the boy owes obedience and honesty and often does not marry without his master&#x27;s approval."><strong>المعلمون:</strong> يديرون الورشة ويمتلكونها، وهم الأكثر مهارة وخبرة، ويصلون لمكانتهم بالكفاءة والمران لا برأس المال. <br>
+        <strong>الصناع:</strong> العمال المهرة المأجورون الذين يعملون مع المعلم. <br>
+        <strong>الصبيان:</strong> فتيان يتدربون لدى المعلم من 3 إلى 7 سنوات ليصبحوا صناعاً. <br>
+        <strong>العلاقة:</strong> علاقة أبوية شخصية؛ المعلم يعلّم الصبي ويؤويه ويربيه، والصبي يلتزم بالطاعة والأمانة ولا يتزوج غالباً إلا بموافقة معلمه.</p>
+
+        <h3 data-en="Q9: The guilds&#x27; functions and the factors of their extinction">س9: وظائف الطوائف وعوامل انقراضها</h3>
+        <p data-en="&lt;strong&gt;Functions:&lt;/strong&gt; Setting the number of workers, drawing up the guild charter, setting wages, setting the quantity of production, its prices and profit margins, and blocking technological innovation to secure equality between producers."><strong>الوظائف:</strong> تحديد عدد العاملين، وضع دستور الطائفة، تحديد الأجور، تحديد كمية الإنتاج وأسعاره ونسب الأرباح، ومنع التجديد التكنولوجي لضمان المساواة بين المنتجين.</p>
+        <p data-en="&lt;strong&gt;Factors of extinction:&lt;/strong&gt; Masters reserving the crafts for their own sons, state intervention and moving disputes to the courts, a few masters monopolising the crafts and focusing on profit over quality, masters turning into merchants and the guilds fragmenting, the widening of foreign trade and the rise of merchant financiers (the start of the putting-out system), and craftsmen selling their products through merchants."><strong>عوامل الانقراض:</strong> قصر المعلمين الحرف على أبنائهم، تدخل الدولة ونقل فض المنازعات للقضاء، احتكار قلة من المعلمين للحرف وتركيزهم على الربح دون الجودة، تحول المعلمين لتجار وتفتت الطوائف، اتساع التجارة الخارجية وظهور التجار الممولين (بداية نظام الوسطاء)، تصريف الحرفيين لمنتجاتهم عبر التجار.</p>
+
+        <h3 data-en="Q10: The domestic production system and the rise of commercial capitalism">س10: نظام الإنتاج المنزلي وعوامل ظهور الرأسمالية التجارية</h3>
+        <p data-en="&lt;strong&gt;Putting-out system:&lt;/strong&gt; It began in the wool industry in Britain (thirteenth century) and peaked between the fifteenth and eighteenth centuries. The financier bought the raw materials, distributed them to workers in their homes, then collected the output and sold it, which freed craftsmen from guild supervision and made the family (men, women and children) the basic unit of production."><strong>نظام الوسطاء:</strong> بدأ في صناعة الصوف ببريطانيا (القرن 13) وبلغ ذروته (القرن 15–18). يقوم فيه الممول بشراء الخامات وتوزيعها على العمال في منازلهم ثم جمع الإنتاج وبيعه، مما حرر الصناع من رقابة الطوائف وجعل الأسرة (رجالاً ونساءً وأطفالاً) وحدة الإنتاج الأساسية.</p>
+        <p data-en="&lt;strong&gt;Factors in the rise of commercial capitalism:&lt;/strong&gt; The commercial revolution (security settling, better roads, a changed mindset towards profit), the revolution of geographical discoveries (the New World, foreign markets, the flow of gold and silver), and the political revolution (the ideas of Montesquieu, Locke and Rousseau that ended feudalism and the church&#x27;s control)."><strong>عوامل ظهور الرأسمالية التجارية:</strong> الثورة التجارية (استقرار الأمن وتطور الطرق وتغير العقلية نحو الربح)، ثورة المكتشفات الجغرافية (اكتشاف العالم الجديد، الأسواق الخارجية، تدفق الذهب والفضة)، الثورة السياسية (أفكار مونتسكيو ولوك وروسو التي أنهت الإقطاع وسيطرة الكنيسة).</p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="overlay" id="overlay"></div>
+<aside class="settings-panel" id="settingsPanel">
+  <h3><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg><span data-en="Settings">الإعدادات</span> <button class="icon-btn" onclick="closeSettings()" style="width:32px;height:32px;font-size:.9rem;" aria-label="إغلاق"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button></h3>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg><span data-en="Theme">الثيم</span></label>
+    <div class="theme-swatches">
+      <div class="swatch light active" data-theme="light" title="فاتح" data-ar-title="فاتح" data-en-title="Light"></div>
+      <div class="swatch dark" data-theme="dark" title="داكن" data-ar-title="داكن" data-en-title="Dark"></div>
+      <div class="swatch sepia" data-theme="sepia" title="سيبيا" data-ar-title="سيبيا" data-en-title="Sepia"></div>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7V4h16v3"/><path d="M9 20h6"/><path d="M12 4v16"/></svg><span class="fs-label"><span data-en="Font size">حجم الخط</span>: <span id="fsVal">16</span>px</span></label>
+    <input type="range" id="fontSize" min="12" max="24" value="16" step="1">
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 15 4-8 4 8"/><path d="M4.2 13h5.6"/><circle cx="18" cy="12" r="3"/><path d="M21 9v6"/></svg><span data-en="Font family">نوع الخط</span></label>
+    <select id="fontFamily">
+      <option value="'Segoe UI', Tahoma, sans-serif" data-en="Segoe UI (default)">Segoe UI (افتراضي)</option>
+      <option value="'Tahoma', sans-serif" data-en="Tahoma">Tahoma</option>
+      <option value="'Arial', sans-serif" data-en="Arial">Arial</option>
+      <option value="'Georgia', serif" data-en="Georgia (Serif)">Georgia (Serif)</option>
+      <option value="'Courier New', monospace" data-en="Courier New">Courier New</option>
+      <option value="'Amiri', serif" data-en="Amiri (Arabic)">Amiri (عربي)</option>
+      <option value="'Cairo', sans-serif" data-en="Cairo (Arabic)">Cairo (عربي)</option>
+    </select>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></svg><span data-en="Content shortcuts">اختصار المحتوى</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleAllCollapse()" data-en="Collapse / expand all sections">طي / فتح كل الأقسام</button>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg><span data-en="Fullscreen">ملء الشاشة</span></label>
+    <button class="btn outline" style="width:100%;" onclick="toggleFullscreen()" data-en="Toggle fullscreen">تبديل ملء الشاشة</button>
+  </div>
+
+  <div class="setting-group">
+    <label><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M2 14h4"/><path d="M10 8h4"/><path d="M18 16h4"/></svg><span data-en="Extras">إضافات</span></label>
+    <label style="font-weight:400;display:flex;align-items:center;gap:.5rem;cursor:pointer;">
+      <input type="checkbox" id="wideMode" onchange="toggleWide()"> <span data-en="Wide view (no sidebar)">عرض عريض (بدون شريط جانبي)</span>
+    </label>
+  </div>
+</aside>
+
+<button class="to-top" id="toTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="إلى الأعلى"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+
+<script>
+const root = document.documentElement;
+const settingsPanel = document.getElementById('settingsPanel');
+const overlay = document.getElementById('overlay');
+
+function openSettings(){ settingsPanel.classList.add('open'); overlay.classList.add('show'); }
+function closeSettings(){ settingsPanel.classList.remove('open'); overlay.classList.remove('show'); }
+document.getElementById('btnSettings').addEventListener('click', openSettings);
+overlay.addEventListener('click', closeSettings);
+
+document.querySelectorAll('.swatch').forEach(sw => {
+  sw.addEventListener('click', () => {
+    document.querySelectorAll('.swatch').forEach(s => s.classList.remove('active'));
+    sw.classList.add('active');
+    document.body.setAttribute('data-theme', sw.dataset.theme);
+    localStorage.setItem('theme', sw.dataset.theme);
+  });
+});
+
+const fontSize = document.getElementById('fontSize');
+fontSize.addEventListener('input', e => {
+  root.style.setProperty('--font-size', e.target.value + 'px');
+  document.getElementById('fsVal').textContent = e.target.value;
+  localStorage.setItem('fontSize', e.target.value);
+});
+
+document.getElementById('fontFamily').addEventListener('change', e => {
+  root.style.setProperty('--font-family', e.target.value);
+  localStorage.setItem('fontFamily', e.target.value);
+});
+
+function toggleWide(){
+  const sb = document.getElementById('sidebar');
+  sb.style.display = document.getElementById('wideMode').checked ? 'none' : '';
+}
+
+function toggleFullscreen(){
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(()=>{});
+  } else {
+    document.exitFullscreen();
+  }
+}
+document.getElementById('btnFull').addEventListener('click', toggleFullscreen);
+
+function toggleAllCollapse(){
+  const blocks = document.querySelectorAll('.collapsible');
+  const anyOpen = [...blocks].some(b => !b.classList.contains('collapsed'));
+  blocks.forEach(b => b.classList.toggle('collapsed', anyOpen));
+}
+
+document.querySelectorAll('.collapsible > h2').forEach(h => {
+  h.addEventListener('click', () => h.parentElement.classList.toggle('collapsed'));
+});
+
+(function loadSettings(){
+  const t = localStorage.getItem('theme');
+  if (t) {
+    document.body.setAttribute('data-theme', t);
+    document.querySelectorAll('.swatch').forEach(s => {
+      s.classList.toggle('active', s.dataset.theme === t);
+    });
+  }
+  const fs = localStorage.getItem('fontSize');
+  if (fs) {
+    fontSize.value = fs;
+    root.style.setProperty('--font-size', fs + 'px');
+    document.getElementById('fsVal').textContent = fs;
+  }
+  const ff = localStorage.getItem('fontFamily');
+  if (ff) {
+    root.style.setProperty('--font-family', ff);
+    document.getElementById('fontFamily').value = ff;
+  }
+})();
+
+const searchBox = document.getElementById('searchBox');
+const btnSearch = document.getElementById('btnSearch');
+btnSearch.addEventListener('click', () => {
+  document.getElementById('sec1').scrollIntoView({behavior:'smooth'});
+  searchBox.focus();
+});
+searchBox.addEventListener('input', () => {
+  const term = searchBox.value.trim().toLowerCase();
+  document.querySelectorAll('main .block').forEach(block => {
+    const txt = block.textContent.toLowerCase();
+    block.style.display = !term || txt.includes(term) ? '' : 'none';
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('toTop').classList.toggle('show', window.scrollY > 400);
+});
+
+const FILL_AR = [
+  { q: "يُعرف علم الاجتماع بأنه العلم الذي يدرس المجتمع دراسة علمية منظمة من خلال العلاقات والتفاعلات الاجتماعية و..................", answers: ["النظم والمؤسسات والجماعات","الظواهر والمشكلات الاجتماعية","التغيرات التي تطرأ على المجتمع"] },
+  { q: "يُعد علم الاجتماع الصناعي أحد فروع علم الاجتماع ويهتم بدراسة العلاقات والسلوكيات والتفاعلات داخل..................", answers: ["بيئة العمل والمنظمات الصناعية","بيئة العمل"] },
+  { q: "من الموضوعات التي يهتم بها علم الاجتماع الصناعي دراسة الرضا الوظيفي والدافعية والإنتاجية والانتماء و..................", answers: ["الغياب ودوران العمالة","الغياب"] },
+  { q: "يهتم علم الاجتماع الريفي بدراسة المجتمع الريفي والتغيرات الاجتماعية والاقتصادية التي تحدث به مثل الفلاحين والأسرة الريفية و..................", answers: ["الهجرة والتنمية الريفية والجمعيات الزراعية","الهجرة والتنمية الريفية"] },
+  { q: "يهتم علم الاجتماع الصناعي الريفي بدراسة العلاقة بين التصنيع و..................", answers: ["المجتمع الريفي","الريف"] },
+  { q: "يُعد المصنع في دراسة علم الاجتماع الصناعي .................. اجتماعياً.", answers: ["نسقاً","نسق"] },
+  { q: "أشار أوزين شنايدر إلى عدد من المجالات التي لم تحظ بالاهتمام الكافي ومن بينها العلاقة بين الصناعة و..................", answers: ["المجتمع","التنمية العسكرية والسياسية","تاريخ الحركات الاجتماعية","آثار التطور التقني"] },
+  { q: "يهتم علم الاقتصاد بدراسة إنتاج وتبادل السلع والخدمات، وكيفية استخدام .................. المحدودة.", answers: ["الموارد القليلة","الموارد"] },
+  { q: "يدرس علم السياسة توزيع .................. داخل المجتمع.", answers: ["السلطة"] },
+  { q: "أجرى إلتون مايو وزملاؤه تجارب لدراسة أثر ظروف العمل مثل الإنارة وساعات العمل والضوضاء و.................. على العاملين.", answers: ["الإرهاق"] },
+  { q: "تُعرف الإدارة بأنها فن أو منهج لتحديد أغراض الجماعات وتوضيح و.................. أهدافها.", answers: ["تنفيذ"] },
+  { q: "يمد التعليم الصناعة بالكوادر البشرية .................. التي تحتاج إليها.", answers: ["المؤهلة"] },
+  { q: "لم يظهر المصنع الحديث قبل الثلث الأخير من القرن .................. وظهر أولاً في إنجلترا.", answers: ["الثامن عشر"] },
+  { q: "يتكون البناء الاجتماعي للطوائف الحرفية من المعلمين و.................. والصبيان.", answers: ["الصناع"] },
+  { q: "كانت فترة تدريب الصبي لدى المعلم تتراوح بين .................. سنوات.", answers: ["ثلاث إلى سبع","3 إلى 7","3 و 7","ثلاث وسبع"] },
+  { q: "من وظائف الطوائف الحرفية تنظيم عدد العاملين وتحديد الأجور و..................", answers: ["تحديد أسعار السلع","تحديد عدد السلع","تحديد نسب الأرباح","وضع الدستور"] },
+  { q: "بدأ نظام الإنتاج المنزلي أو نظام الوسطاء في صناعة .................. بريطانيا.", answers: ["الصوف"] },
+  { q: "بلغ نظام الوسطاء ذروته خلال الفترة من القرن .................. إلى القرن الثامن عشر.", answers: ["الخامس عشر"] },
+  { q: "من القنوات التي أسهمت في ظهور الرأسمالية التجارية الثورة التجارية وثورة المكتشفات الجغرافية و..................", answers: ["الثورة السياسية"] },
+  { q: "في نظام المصنع الحديث يتم تجميع العمال ووسائل الإنتاج داخل مكان واحد يُعرف باسم..................", answers: ["المصنع الحديث","المصنع"] }
+];
+const MCQ_AR = [
+  { q: "علم الاجتماع هو العلم الذي يدرس:", options: ["الظواهر الطبيعية","المجتمع دراسة علمية منظمة","الاقتصاد فقط","السياسة فقط"], correct: 1 },
+  { q: "علم الاجتماع الصناعي يهتم بدراسة:", options: ["العلاقات داخل بيئة العمل والمنظمات الصناعية","الزراعة والفلاحين","الأسرة فقط","الجريمة فقط"], correct: 0 },
+  { q: "أي مما يلي ليس من موضوعات علم الاجتماع الصناعي؟", options: ["الرضا الوظيفي","النقابات العمالية","دراسة الفلاحين والجمعيات الزراعية","التنظيم الصناعي"], correct: 2 },
+  { q: "علم الاجتماع الريفي يهتم بدراسة:", options: ["المجتمع الريفي والتغيرات الاجتماعية والاقتصادية فيه","المصانع فقط","التنمية المستدامة فقط","العلاقات الصناعية"], correct: 0 },
+  { q: "علم الاجتماع الصناعي الريفي محوره:", options: ["العلاقة بين التصنيع والمجتمع الريفي","التحضر فقط","الفقر والبطالة","النقابات"], correct: 0 },
+  { q: "يُعد المصنع في علم الاجتماع الصناعي:", options: ["نسقاً اجتماعياً","مكاناً مادياً فقط","مؤسسة اقتصادية فقط","آلة إنتاج"], correct: 0 },
+  { q: "من المجالات التي أشار إليها أوزين شنايدر:", options: ["العلاقة بين الصناعة والمجتمع","الرضا الوظيفي","الغياب","تقسيم العمل"], correct: 0 },
+  { q: "يرى الاقتصادي ساملسون أن الاقتصاد هو علم:", options: ["الاختيار","السلطة","الخبرة","الإدارة"], correct: 0 },
+  { q: "علم السياسة يهتم بتوزيع:", options: ["السلطة في المجتمع","الثروة فقط","الأجور","المنتجات"], correct: 0 },
+  { q: "أجرى إلتون مايو تجاربه لدراسة أثر:", options: ["ظروف العمل على العاملين","الحروب على الصناعة","الهجرة على المجتمع","التعليم على الإنتاج"], correct: 0 },
+  { q: "تُعرف الإدارة بأنها فن أو منهج لتحديد أغراض الجماعات وتوضيح و:", options: ["تنفيذ أهدافها","إلغاء أهدافها","تأجيل أهدافها","نسيان أهدافها"], correct: 0 },
+  { q: "أصحاب الياقات البيضاء في الصناعة هم:", options: ["الطبقة التنفيذية والإدارية كالمهندسين والخبراء","الفنيون والمشغلون","الصبيان","الفلاحون"], correct: 0 },
+  { q: "ظهر نظام المصنع الحديث أولاً في:", options: ["إنجلترا","فرنسا","بلجيكا","ألمانيا"], correct: 0 },
+  { q: "يتكون البناء الاجتماعي للطائفة الحرفية من:", options: ["المعلمين والصناع والصبيان","الممولين والتجار","العمال والإدارة","المهندسين والفنيين"], correct: 0 },
+  { q: "فترة تدريب الصبي لدى المعلم تتراوح بين:", options: ["ثلاث إلى سبع سنوات","سنة إلى سنتين","ثمان إلى عشر","عشر إلى اثنتي عشرة"], correct: 0 },
+  { q: "بدأ نظام الإنتاج المنزلي في صناعة:", options: ["الصوف","الحديد","القطن","الزجاج"], correct: 0 },
+  { q: "بلغ نظام الوسطاء ذروته بين:", options: ["القرن 15 و18","القرن 10 و12","القرن 18 و20","القرن 5 و8"], correct: 0 },
+  { q: "الثورة السياسية التي ساعدت في ظهور الرأسمالية التجارية ارتبطت بأفكار:", options: ["مونتسكيو وجان لوك وروسو","أوغست كونت","شنايدر","إلتون مايو"], correct: 0 },
+  { q: "في نظام المصنع الحديث يتم تجميع العمال ووسائل الإنتاج في:", options: ["مكان واحد يُعرف بالمصنع","منازل العمال","ورش الطوائف","الأسواق"], correct: 0 },
+  { q: "من عوامل انقراض الطوائف الحرفية:", options: ["تدخل الدول في تنظيم شؤونها","زيادة عدد المعلمين","انخفاض الأجور","تطور التعليم"], correct: 0 }
+];
+const FILL_EN = [
+ {
+  "q": "Sociology is defined as the science that studies society in an organised, scientific way through social relations and interactions and ..................",
+  "answers": [
+   "systems, institutions and groups",
+   "social phenomena and problems",
+   "changes that affect society"
+  ]
+ },
+ {
+  "q": "Industrial sociology is one of the branches of sociology and studies relations, behaviour and interactions inside ..................",
+  "answers": [
+   "the work environment and industrial organisations",
+   "the work environment"
+  ]
+ },
+ {
+  "q": "Among the topics industrial sociology studies are job satisfaction, motivation, productivity, commitment and ..................",
+  "answers": [
+   "absenteeism and labour turnover",
+   "absenteeism"
+  ]
+ },
+ {
+  "q": "Rural sociology studies rural society and the social and economic changes within it, such as farmers, the rural family and ..................",
+  "answers": [
+   "migration, rural development and agricultural associations",
+   "migration and rural development"
+  ]
+ },
+ {
+  "q": "Rural industrial sociology studies the relation between industrialisation and ..................",
+  "answers": [
+   "rural society",
+   "the countryside"
+  ]
+ },
+ {
+  "q": "In industrial sociology the factory is considered a social ..................",
+  "answers": [
+   "system"
+  ]
+ },
+ {
+  "q": "Eugene Schneider pointed to a number of fields that have not received enough attention, among them the relation between industry and ..................",
+  "answers": [
+   "society",
+   "military and political development",
+   "the history of social movements",
+   "the effects of technical development"
+  ]
+ },
+ {
+  "q": "Economics studies the production and exchange of goods and services, and how .................. are used.",
+  "answers": [
+   "scarce resources",
+   "resources"
+  ]
+ },
+ {
+  "q": "Political science studies the distribution of .................. in society.",
+  "answers": [
+   "power"
+  ]
+ },
+ {
+  "q": "Elton Mayo and his colleagues ran experiments to study the effect of working conditions such as lighting, working hours, noise and .................. on workers.",
+  "answers": [
+   "fatigue"
+  ]
+ },
+ {
+  "q": "Management is defined as the art or method of setting the purposes of groups and clarifying and .................. their aims.",
+  "answers": [
+   "carrying out",
+   "implementing"
+  ]
+ },
+ {
+  "q": "Education supplies industry with the .................. human resources it needs.",
+  "answers": [
+   "qualified"
+  ]
+ },
+ {
+  "q": "The modern factory did not appear before the last third of the .................. century, and first appeared in England.",
+  "answers": [
+   "eighteenth",
+   "18th"
+  ]
+ },
+ {
+  "q": "The social structure of the craft guilds consists of masters, .................. and apprentices.",
+  "answers": [
+   "craftsmen"
+  ]
+ },
+ {
+  "q": "An apprentice's training with the master lasted between .................. years.",
+  "answers": [
+   "three and seven",
+   "3 and 7",
+   "three to seven"
+  ]
+ },
+ {
+  "q": "Among the functions of the craft guilds are regulating the number of workers, setting wages and ..................",
+  "answers": [
+   "setting the prices of goods",
+   "setting the quantity of goods",
+   "setting profit margins",
+   "drawing up the charter"
+  ]
+ },
+ {
+  "q": "The domestic production or putting-out system began in the .................. industry in Britain.",
+  "answers": [
+   "wool"
+  ]
+ },
+ {
+  "q": "The putting-out system peaked between the .................. and the eighteenth century.",
+  "answers": [
+   "fifteenth"
+  ]
+ },
+ {
+  "q": "Among the channels that helped the commercial capitalist class emerge are the commercial revolution, the revolution of geographical discoveries and ..................",
+  "answers": [
+   "the political revolution"
+  ]
+ },
+ {
+  "q": "In the modern factory system, workers and means of production are gathered in one place known as the ..................",
+  "answers": [
+   "modern factory",
+   "factory"
+  ]
+ }
+];
+const MCQ_EN = [
+ {
+  "q": "Sociology is the science that studies:",
+  "options": [
+   "Natural phenomena",
+   "Society in an organised, scientific way",
+   "Economics only",
+   "Politics only"
+  ],
+  "correct": 1
+ },
+ {
+  "q": "Industrial sociology studies:",
+  "options": [
+   "Relations inside the work environment and industrial organisations",
+   "Agriculture and farmers",
+   "The family only",
+   "Crime only"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Which of the following is NOT a topic of industrial sociology?",
+  "options": [
+   "Job satisfaction",
+   "Trade unions",
+   "Studying farmers and agricultural associations",
+   "Industrial organisation"
+  ],
+  "correct": 2
+ },
+ {
+  "q": "Rural sociology studies:",
+  "options": [
+   "Rural society and the social and economic changes within it",
+   "Factories only",
+   "Sustainable development only",
+   "Industrial relations"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Rural industrial sociology centres on:",
+  "options": [
+   "The relation between industrialisation and rural society",
+   "Urbanisation only",
+   "Poverty and unemployment",
+   "Unions"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "In industrial sociology the factory is considered:",
+  "options": [
+   "A social system",
+   "A physical place only",
+   "An economic institution only",
+   "A machine of production"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Among the fields Eugene Schneider pointed to:",
+  "options": [
+   "The relation between industry and society",
+   "Job satisfaction",
+   "Absenteeism",
+   "Division of labour"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The economist Samuelson sees economics as the science of:",
+  "options": [
+   "Choice",
+   "Power",
+   "Experience",
+   "Management"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Political science is concerned with the distribution of:",
+  "options": [
+   "Power in society",
+   "Wealth only",
+   "Wages",
+   "Products"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Elton Mayo ran his experiments to study the effect of:",
+  "options": [
+   "Working conditions on workers",
+   "Wars on industry",
+   "Migration on society",
+   "Education on production"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Management is defined as the art or method of setting the purposes of groups and clarifying and:",
+  "options": [
+   "Carrying out their aims",
+   "Cancelling their aims",
+   "Postponing their aims",
+   "Forgetting their aims"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "White-collar people in industry are:",
+  "options": [
+   "The executive and administrative class, such as engineers and experts",
+   "Technicians and operators",
+   "Apprentices",
+   "Farmers"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The modern factory system first appeared in:",
+  "options": [
+   "England",
+   "France",
+   "Belgium",
+   "Germany"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The social structure of the craft guild consists of:",
+  "options": [
+   "Masters, craftsmen and apprentices",
+   "Financiers and merchants",
+   "Workers and management",
+   "Engineers and technicians"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "An apprentice's training with the master lasted between:",
+  "options": [
+   "Three and seven years",
+   "One and two years",
+   "Eight and ten years",
+   "Ten and twelve years"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The domestic production system began in the industry of:",
+  "options": [
+   "Wool",
+   "Iron",
+   "Cotton",
+   "Glass"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The putting-out system peaked between:",
+  "options": [
+   "The 15th and 18th centuries",
+   "The 10th and 12th centuries",
+   "The 18th and 20th centuries",
+   "The 5th and 8th centuries"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "The political revolution that helped commercial capitalism emerge was tied to the ideas of:",
+  "options": [
+   "Montesquieu, John Locke and Rousseau",
+   "Auguste Comte",
+   "Schneider",
+   "Elton Mayo"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "In the modern factory system, workers and means of production are gathered in:",
+  "options": [
+   "One place known as the factory",
+   "The workers' homes",
+   "The guilds' workshops",
+   "The markets"
+  ],
+  "correct": 0
+ },
+ {
+  "q": "Among the factors in the extinction of the craft guilds:",
+  "options": [
+   "States intervening to regulate their affairs",
+   "A rise in the number of masters",
+   "Lower wages",
+   "Better education"
+  ],
+  "correct": 0
+ }
+];
+
+/* ================= bilingual engine ================= */
+const URL_LANG = new URLSearchParams(location.search).get('lang');
+let LANG = URL_LANG ? (URL_LANG === 'en' ? 'en' : 'ar') : ((localStorage.getItem('lang') === 'en') ? 'en' : 'ar');
+const ICO_OK = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+const ICO_NO = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+const TXT = {
+  ar: { search:'ابحث في المحتوى...', fillPh:'اكتب الإجابة...', ok:'إجابة صحيحة', no:'الإجابة الصحيحة: ', score:'النتيجة', title:'علم الاجتماع الصناعي - مراجعة شاملة', lang:'EN' },
+  en: { search:'Search the content...', fillPh:'Type the answer...', ok:'Correct answer', no:'Correct answer: ', score:'Score', title:'Industrial Sociology - Complete Review', lang:'ع' }
+};
+function L(){ return TXT[LANG]; }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+const fillQuiz = document.getElementById('fillQuiz');
+const mcqQuiz = document.getElementById('mcqQuiz');
+
+function renderFill(){
+  fillQuiz.innerHTML = '';
+  const data = (LANG === 'en') ? FILL_EN : FILL_AR;
+  data.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    card.innerHTML = '<div class="q"><span class="num">' + (i+1) + '</span>' + esc(item.q) + '</div>'
+      + '<input type="text" class="fill-input" data-idx="' + i + '" placeholder="' + esc(L().fillPh) + '">'
+      + '<div class="feedback" id="fb-fill-' + i + '"></div>';
+    fillQuiz.appendChild(card);
+  });
+  document.getElementById('fillScore').textContent = '';
+}
+function renderMCQ(){
+  mcqQuiz.innerHTML = '';
+  const data = (LANG === 'en') ? MCQ_EN : MCQ_AR;
+  data.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'quiz-card';
+    let opts = '';
+    item.options.forEach((opt, j) => {
+      opts += '<label class="option" data-q="' + i + '" data-o="' + j + '">'
+        + '<input type="radio" name="mcq-' + i + '" value="' + j + '"><span>' + esc(opt) + '</span></label>';
+    });
+    card.innerHTML = '<div class="q"><span class="num">' + (i+1) + '</span>' + esc(item.q) + '</div>' + opts
+      + '<div class="feedback" id="fb-mcq-' + i + '"></div>';
+    mcqQuiz.appendChild(card);
+  });
+  document.getElementById('mcqScore').textContent = '';
+}
+
+function normalize(s){
+  return String(s).trim()
+    .replace(/[أإآ]/g,'ا').replace(/[ىي]/g,'ي').replace(/ة/g,'ه')
+    .replace(/[ًٌٍَُِّْ]/g,'')
+    .replace(/[.,;:!?؟،؛'"()\[\]{}\-–—_/\\]/g,' ')
+    .replace(/\s+/g,' ').toLowerCase();
+}
+function checkFill(i){
+  const data = (LANG === 'en') ? FILL_EN : FILL_AR;
+  const inp = document.querySelector('.fill-input[data-idx="' + i + '"]');
+  const fb = document.getElementById('fb-fill-' + i);
+  if (!inp || !fb) return false;
+  const val = normalize(inp.value);
+  const ok = val.length > 0 && data[i].answers.some(a => normalize(a) === val || val.includes(normalize(a)));
+  inp.classList.remove('correct','wrong');
+  inp.classList.add(ok ? 'correct' : 'wrong');
+  fb.classList.add('show');
+  fb.classList.toggle('ok', ok);
+  fb.classList.toggle('no', !ok);
+  fb.innerHTML = ok ? (ICO_OK + '<span>' + esc(L().ok) + '</span>')
+                    : (ICO_NO + '<span>' + esc(L().no) + esc(data[i].answers[0]) + '</span>');
+  return ok;
+}
+function checkAllFills(){
+  const data = (LANG === 'en') ? FILL_EN : FILL_AR;
+  let score = 0;
+  data.forEach((_, i) => { if (checkFill(i)) score++; });
+  document.getElementById('fillScore').textContent = L().score + ': ' + score + ' / ' + data.length;
+}
+function resetFills(){
+  document.querySelectorAll('.fill-input').forEach(inp => {
+    inp.value = '';
+    inp.classList.remove('correct','wrong');
+  });
+  document.querySelectorAll('[id^="fb-fill-"]').forEach(fb => {
+    fb.classList.remove('show','ok','no');
+    fb.innerHTML = '';
+  });
+  document.getElementById('fillScore').textContent = '';
+}
+function checkMCQ(i){
+  const data = (LANG === 'en') ? MCQ_EN : MCQ_AR;
+  const card = mcqQuiz.children[i];
+  const fb = document.getElementById('fb-mcq-' + i);
+  if (!card || !fb) return false;
+  const selected = card.querySelector('input[type="radio"]:checked');
+  card.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+  if (!selected) return false;
+  const val = parseInt(selected.value, 10);
+  const ok = val === data[i].correct;
+  card.querySelectorAll('.option').forEach(o => {
+    const j = parseInt(o.dataset.o, 10);
+    if (j === data[i].correct) o.classList.add('correct');
+    else if (j === val && !ok) o.classList.add('wrong');
+  });
+  fb.classList.add('show');
+  fb.classList.toggle('ok', ok);
+  fb.classList.toggle('no', !ok);
+  fb.innerHTML = ok ? (ICO_OK + '<span>' + esc(L().ok) + '</span>')
+                    : (ICO_NO + '<span>' + esc(L().no) + esc(data[i].options[data[i].correct]) + '</span>');
+  return ok;
+}
+function checkAllMCQ(){
+  const data = (LANG === 'en') ? MCQ_EN : MCQ_AR;
+  let score = 0;
+  data.forEach((_, i) => { if (checkMCQ(i)) score++; });
+  document.getElementById('mcqScore').textContent = L().score + ': ' + score + ' / ' + data.length;
+}
+function resetMCQ(){
+  mcqQuiz.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  mcqQuiz.querySelectorAll('.option').forEach(o => o.classList.remove('correct','wrong'));
+  mcqQuiz.querySelectorAll('[id^="fb-mcq-"]').forEach(fb => {
+    fb.classList.remove('show','ok','no');
+    fb.innerHTML = '';
+  });
+  document.getElementById('mcqScore').textContent = '';
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('fill-input')) {
+    checkFill(parseInt(e.target.dataset.idx, 10));
+  }
+});
+
+function applyLang(lang){
+  LANG = (lang === 'en') ? 'en' : 'ar';
+  const d = document.documentElement;
+  d.setAttribute('lang', LANG);
+  d.setAttribute('dir', LANG === 'ar' ? 'rtl' : 'ltr');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    if (!el.hasAttribute('data-ar')) el.setAttribute('data-ar', el.innerHTML);
+    el.innerHTML = (LANG === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+  });
+  document.querySelectorAll('[data-en-title]').forEach(el => {
+    el.setAttribute('title', (LANG === 'en') ? el.getAttribute('data-en-title') : el.getAttribute('data-ar-title'));
+  });
+  document.getElementById('searchBox').placeholder = L().search;
+  document.getElementById('langLabel').textContent = L().lang;
+  document.title = L().title;
+  localStorage.setItem('lang', LANG);
+  renderFill();
+  renderMCQ();
+}
+document.getElementById('btnLang').addEventListener('click', () => {
+  applyLang(LANG === 'ar' ? 'en' : 'ar');
+});
+applyLang(LANG);
+
+document.querySelectorAll('nav.sidebar a').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    document.querySelectorAll('nav.sidebar a').forEach(x => x.classList.remove('active'));
+    a.classList.add('active');
+  });
+});
+</script>
+<!-- alambrator-footer --><div style="text-align:center;padding:14px 10px;margin:0;font:12px/1.4 system-ui,Segoe UI,Arial,sans-serif;color:#9ca3af;background:transparent;clear:both"><a href="https://alambrator100k.github.io/" style="color:#ef4444;text-decoration:none;letter-spacing:2px;font-weight:700" target="_self" rel="noopener"><svg class="foot-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg> ALAMBRATOR</a></div>
+</body>
+</html>
